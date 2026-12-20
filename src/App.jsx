@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { fetchNews, loadSettings, saveSettings } from './lib.js';
-import { demoData } from './demo.js';
+import { fetchNews, fetchTopics, loadSettings, saveSettings } from './lib.js';
+import { demoData, demoTopics } from './demo.js';
+import Stories from './components/Stories.jsx';
 import Header from './components/Header.jsx';
 import Ticker from './components/Ticker.jsx';
 import Sidebar from './components/Sidebar.jsx';
@@ -41,7 +42,9 @@ export default function App() {
   const [showSettings, setShowSettings] = useState(false);
   const [now, setNow] = useState(Date.now());
 
-  const [view, setView] = useState('radar');       // radar | latest | viral | gap
+  const [view, setView] = useState('radar');       // radar | latest | viral | gap | stories
+  const [topics, setTopics] = useState([]);
+  const [topicsState, setTopicsState] = useState({ loading: false, error: '' });
   const [region, setRegion] = useState('');
   const [category, setCategory] = useState('');
   const [query, setQuery] = useState('');
@@ -67,6 +70,20 @@ export default function App() {
   }, [settings]);
 
   useEffect(() => { load(); }, [load]);
+
+  // Bank Cerita: dimuat hanya bila menu dibuka, dan dimuat semula bila berita dimuat semula
+  const loadTopics = useCallback(async () => {
+    if (settings.demo) { setTopics(demoTopics()); return; }
+    if (!settings.apiUrl || !settings.apiKey) return;
+    setTopicsState({ loading: true, error: '' });
+    try {
+      setTopics(await fetchTopics(settings));
+      setTopicsState({ loading: false, error: '' });
+    } catch (e) {
+      setTopicsState({ loading: false, error: `Gagal ambil Bank Cerita: ${e.message}. Pastikan Code.gs terkini sudah di-deploy (New version).` });
+    }
+  }, [settings]);
+  useEffect(() => { if (view === 'stories') loadTopics(); }, [view, loadTopics, data]);
   useEffect(() => {
     const t = setInterval(load, REFRESH_MS);
     const c = setInterval(() => setNow(Date.now()), 60000);
@@ -141,15 +158,21 @@ export default function App() {
           sources={data?.sources}
         />
         <main className="center">
-          <UrlJana articles={articles} />
-          <Carousel items={top10} now={now} />
-          <Feed
-            items={filtered} now={now} view={view}
-            sort={sort} setSort={setSort}
-            typeTab={typeTab} setTypeTab={setTypeTab}
-            paidOnly={paidOnly} setPaidOnly={setPaidOnly}
-            loading={loading && !data}
-          />
+          {view === 'stories' ? (
+            <Stories topics={topics} loading={topicsState.loading} error={topicsState.error} now={now} />
+          ) : (
+            <>
+              <UrlJana articles={articles} />
+              <Carousel items={top10} now={now} />
+              <Feed
+                items={filtered} now={now} view={view}
+                sort={sort} setSort={setSort}
+                typeTab={typeTab} setTypeTab={setTypeTab}
+                paidOnly={paidOnly} setPaidOnly={setPaidOnly}
+                loading={loading && !data}
+              />
+            </>
+          )}
         </main>
         <RightPanel data={data} regions={regions} articles={articles} now={now} setRegion={setRegion} />
       </div>

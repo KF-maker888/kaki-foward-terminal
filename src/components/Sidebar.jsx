@@ -22,17 +22,25 @@ export default function Sidebar({ view, setView, total, viralCount, gapCount, ca
         ))}
       </nav>
 
+      <div className="side-label">STORYTELLING</div>
+      <nav aria-label="Bank Cerita" className="nav">
+        <button className={view === 'stories' ? 'active' : ''} aria-pressed={view === 'stories'} onClick={() => setView('stories')}
+          title="Topik kisah kewangan, tokoh, syarikat dan brand untuk storytelling">
+          <span><span className="nav-icon" aria-hidden="true">✦</span>Bank Cerita</span>
+        </button>
+      </nav>
+
       <div className="side-label">KATEGORI</div>
       <nav aria-label="Kategori" className="nav cats">
-        <button className={!category ? 'active' : ''} aria-pressed={!category} onClick={() => setCategory('')}>
+        <button className={!category ? 'active' : ''} aria-pressed={!category} onClick={() => { setCategory(''); if (view === 'stories') setView('radar'); }}>
           <span><span className="cat-dot" style={{ background: '#93A4B8' }} />Semua</span><span className="count">{total}</span>
         </button>
-        <button className={category === '__MY__' ? 'active' : ''} aria-pressed={category === '__MY__'} onClick={() => setCategory(category === '__MY__' ? '' : '__MY__')}
+        <button className={category === '__MY__' ? 'active' : ''} aria-pressed={category === '__MY__'} onClick={() => { setCategory(category === '__MY__' ? '' : '__MY__'); if (view === 'stories') setView('radar'); }}
           title="Berita dari portal Malaysia sahaja. Satu cerita sekali, dari portal yang menerbitkannya dahulu.">
           <span><span className="cat-dot" style={{ background: '#FA3D01' }} />Malaysia</span><span className="count">{myCount}</span>
         </button>
         {categories.map(([c, n]) => (
-          <button key={c} className={category === c ? 'active' : ''} aria-pressed={category === c} onClick={() => setCategory(category === c ? '' : c)}>
+          <button key={c} className={category === c ? 'active' : ''} aria-pressed={category === c} onClick={() => { setCategory(category === c ? '' : c); if (view === 'stories') setView('radar'); }}>
             <span><span className="cat-dot" style={{ background: catColor(c) }} />{c}</span><span className="count">{n}</span>
           </button>
         ))}

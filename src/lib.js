@@ -24,7 +24,7 @@ export function saveSettings(s) {
 export async function fetchNews({ apiUrl, apiKey }) {
   const url = new URL(apiUrl);
   url.searchParams.set('key', apiKey);
-  url.searchParams.set('limit', '2000');
+  url.searchParams.set('limit', '3000');
   url.searchParams.set('sort', 'score');
   const resp = await fetch(url.toString(), { cache: 'no-store' });
   if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
@@ -34,6 +34,18 @@ export async function fetchNews({ apiUrl, apiKey }) {
   // lapisan ketiga peraturan 24 jam: buang apa-apa yang sudah tamat
   data.articles = (data.articles || []).filter((a) => !a.expires_at || Date.parse(a.expires_at) > now);
   return data;
+}
+
+/** Bank Cerita: topik kekal dari tab TOPICS. */
+export async function fetchTopics({ apiUrl, apiKey }) {
+  const url = new URL(apiUrl);
+  url.searchParams.set('key', apiKey);
+  url.searchParams.set('view', 'topics');
+  const resp = await fetch(url.toString(), { cache: 'no-store' });
+  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+  const data = await resp.json();
+  if (data.error) throw new Error(data.error === 'unauthorized' ? 'API_KEY salah' : data.error);
+  return data.topics || [];
 }
 
 // ---------- format masa ----------
@@ -115,7 +127,68 @@ const CAPTION = `CAPTION FB PAGE (untuk dipost bersama poster), dalam satu blok 
 - 3 hingga 5 hashtag relevan (contoh #BeritaMalaysia #KakiFoward)
 Maksimum kira-kira 120 patah perkataan, emoji secara sederhana, tiada clickbait palsu.`;
 
+// ---------- Bank Cerita (storytelling) ----------
+const STORY_STRUCT = `Artikel ialah KISAH STORYTELLING kira-kira 1,500 hingga 2,000 patah perkataan, ditulis sepenuhnya dalam ayat anda sendiri. Struktur H2 (sesuaikan tajuk H2 dengan kisah, jangan guna perkataan "Bahagian"):
+  1. Hook pembuka: babak atau persoalan yang membuat pembaca mahu tahu (misteri, ironi atau angka besar)
+  2. Latar belakang: siapa, di mana, keadaan ketika itu
+  3. Kebangkitan: bagaimana mereka berjaya atau membesar
+  4. Titik retak: keputusan, kesilapan atau tanda amaran pertama
+  5. Kemuncak: kejatuhan, pendedahan atau kejayaan besar
+  6. Siasatan dan akibat: tindakan pihak berkuasa, mahkamah, pasaran (jika berkaitan)
+  7. Persoalan yang masih tinggal / ke mana wang itu pergi (jika berkaitan)
+  8. Pengajaran untuk pembaca Malaysia (pelabur, usahawan, pengguna)
+  9. Status terkini (semak dengan carian web)
+Guna carian web untuk semua fakta. Utamakan sumber asal: dokumen mahkamah, pengawal selia (DOJ, SEC, Suruhanjaya Sekuriti, Bursa), laporan rasmi dan media arus perdana; Wikipedia hanya sebagai titik mula. Senaraikan setiap sumber dalam bahagian Sumber. Bezakan dengan jelas fakta, dakwaan dan analisis anda. Jangan reka dialog, petikan, nama atau angka. Untuk kes mahkamah yang masih berjalan atau individu yang belum disabitkan, guna perkataan "didakwa" dan rujuk keputusan rasmi sahaja. Untuk legenda atau harta karun, bezakan dengan jelas cerita rakyat daripada bukti sejarah dan pandangan ahli sejarah.`;
+
+function storyPrompt(kind, t) {
+  const intro = `LANGKAH 0 - FAKTA RINGKAS DAN GARIS MASA (buat dahulu, sebelum yang lain)
+Cari maklumat dengan carian web, mula dari rujukan di bawah, kemudian beri:
+- Satu ayat inti kisah ini
+- Garis masa 6 hingga 10 peristiwa penting (tahun - apa berlaku)
+- Tokoh utama dan peranan mereka
+- Angka utama (hanya angka yang disahkan sumber, nyatakan sumbernya)
+- Status terkini, dan apa yang masih dipertikaikan atau belum disahkan
+Gunakan fakta daripada langkah ini untuk semua bahagian seterusnya.
+
+`;
+  const seo = ASKS.seo
+    .replace('untuk diterbitkan di blog Blogger saya.', 'untuk diterbitkan di blog Blogger saya. Ini kisah storytelling (bukan berita semasa).')
+    .replace('kenapa berita ini penting untuk pembaca', 'kenapa kisah ini menarik dan relevan untuk pembaca hari ini')
+    .replace(/Artikel ialah KUPASAN PROFESIONAL[\s\S]*?secara adil\./, STORY_STRUCT);
+  const poster = ASKS.poster
+    .replace(/"BREAKING" -> [^\n]*/, '"BREAKING" -> MISTERI / SKANDAL / KEJATUHAN / KEJAYAAN / ASAL-USUL (pilih yang sesuai, maksimum 12 aksara)')
+    .replace(/"MALAYSIA · KEWANGAN" -> [^\n]*/, '"MALAYSIA · KEWANGAN" -> WILAYAH · NICHE kisah ini, huruf besar (contoh "GLOBAL · MISTERI KEWANGAN")')
+    .replace(/"00\.0%" -> [^\n]*/, '"00.0%" -> angka paling mengejutkan dalam kisah ini (contoh $65B, €1.9B, RM1), disahkan sumber; jika tiada angka, guna tahun peristiwa utama')
+    .replace(/"21 DIS 2026 · 08:00 MYT" -> [^\n]*/, '"21 DIS 2026 · 08:00 MYT" -> tahun dan tempat peristiwa utama (contoh "1995 · SINGAPURA")')
+    .replace(/"SUMBER: NAMA PORTAL" -> [^\n]*/, '"SUMBER: NAMA PORTAL" -> SUMBER: sumber utama yang dirujuk (contoh "SUMBER: DOJ, REUTERS")');
+  const asks = {
+    combo: `Buat TIGA perkara untuk kisah di bawah, ikut turutan.\n\nBAHAGIAN 1 - ARTIKEL SEO\n${seo}\n\nBAHAGIAN 2 - POSTER CANVA (guna fakta yang sama dengan artikel)\n${poster}\n\nBAHAGIAN 3 - ${CAPTION}`,
+    seo,
+    poster: `${poster}\n\nKEMUDIAN - ${CAPTION}`,
+    doc: `Tulis SKRIP DOKUMENTARI 3 hingga 8 minit dalam Bahasa Melayu santai untuk penonton Malaysia (kira-kira 450 hingga 1,100 patah perkataan narasi).
+Format setiap babak: [Babak N · anggaran saat] NARASI (ayat pendek, mudah dibaca kuat) | VISUAL (cadangan: peta, garis masa, dokumen, foto arkib berlesen, grafik angka, B-roll) | TEKS SKRIN (maks 6 perkataan).
+Struktur: hook 10 saat pertama (persoalan atau angka mengejut) -> latar -> kebangkitan -> titik retak -> kemuncak -> akibat -> persoalan yang tinggal -> pengajaran -> CTA (ikuti page untuk kisah seterusnya).
+Tandakan [SEMAK] pada mana-mana fakta yang anda kurang pasti. Ikut peraturan fakta yang sama: tiada dialog, petikan atau angka rekaan; "didakwa" untuk kes yang belum diputuskan; bezakan legenda daripada fakta.
+Akhiri dengan senarai sumber dan 3 cadangan tajuk video (maks 60 aksara) serta 1 cadangan thumbnail.`,
+    video: ASKS.video
+  };
+  const hook = t.hook_title
+    ? `\nPencetus berita hari ini: "${t.hook_title}" (${t.hook_source}) ${t.hook_url}\nGuna ini sebagai sudut "kenapa kisah ini relevan sekarang" di pembuka dan di bahagian status terkini.`
+    : '';
+  return `${intro}${asks[kind] || asks.combo}
+
+KISAH
+Tajuk: ${t.title}
+Niche: ${t.niche}
+Wilayah: ${t.region || '-'}
+Sinopsis: ${t.synopsis || '-'}
+Rujukan permulaan: ${t.ref || '-'}${hook}
+
+Peraturan: semak setiap fakta dengan carian web, jangan salin ayat dari mana-mana sumber, jangan reka angka, petikan atau dialog. Tambah sudut pengajaran untuk pembaca Malaysia.`;
+}
+
 export function buildPrompt(kind, a) {
+  if (a.isTopic) return storyPrompt(kind, a);
   const others = (a.other_sources || []).map((o) => `- ${o.source}: ${o.url}`).join('\n');
   const summary = `LANGKAH 0 - RINGKASAN ISI PENTING (buat dahulu, sebelum yang lain)
 Buka dan baca URL sumber, kemudian beri ringkasan dalam Bahasa Melayu:

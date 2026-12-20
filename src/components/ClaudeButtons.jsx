@@ -8,10 +8,11 @@ const KINDS = [['combo', 'Jana SEO + Poster'], ['seo', 'SEO sahaja'], ['poster',
  * Desktop: membuka Claude Desktop dengan prompt siap diisi; anda tekan Hantar sendiri.
  * Telefon / tiada Claude Desktop: salin prompt dan buka claude.ai, kemudian tampal.
  */
-export default function ClaudeButtons({ article, compact = false }) {
+export default function ClaudeButtons({ article, compact = false, kinds: kindsProp }) {
   const [copied, setCopied] = useState('');
   const mobile = isMobile();
-  const kinds = compact ? KINDS.slice(0, 1) : KINDS;
+  const all = kindsProp || KINDS;
+  const kinds = compact ? all.slice(0, 1) : all;
 
   async function copyOpen(kind) {
     await copyAndOpenClaude(kind, article);
@@ -36,8 +37,8 @@ export default function ClaudeButtons({ article, compact = false }) {
         )
       )}
       {!mobile && !compact && (
-        <button className="cbtn ghost" onClick={() => copyOpen('combo')} title="Untuk claude.ai di pelayar: salin prompt SEO + Poster dan buka Claude">
-          {copied === 'combo' ? 'Disalin ✓' : 'Salin prompt'}
+        <button className="cbtn ghost" onClick={() => copyOpen(all[0][0])} title="Untuk claude.ai di pelayar: salin prompt SEO + Poster dan buka Claude">
+          {copied === all[0][0] ? 'Disalin ✓' : 'Salin prompt'}
         </button>
       )}
     </div>

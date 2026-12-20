@@ -54,3 +54,15 @@ export function demoData() {
     articles
   };
 }
+
+export function demoTopics() {
+  return [
+    { id: 'wirecard', niche: 'Misteri Kewangan', title: 'Wirecard: €1.9 Bilion yang Tidak Pernah Wujud', synopsis: 'Wang tunai yang didakwa disimpan di Asia tetapi tidak dapat ditemui, dan kejatuhan bintang fintech Jerman.', region: 'EU', ref: 'https://en.wikipedia.org/wiki/Special:Search?search=Wirecard%20scandal', hook_count: 2, hook_at: new Date(Date.now() - 3 * 3600e3).toISOString(), hook_title: 'Wirecard trial: former executive testifies (contoh)', hook_url: 'https://www.reuters.com/contoh/wirecard', hook_source: 'Reuters' },
+    { id: 'barings', niche: 'Misteri Kewangan', title: 'Barings Bank: Seorang Trader, Bank 233 Tahun Runtuh', synopsis: 'Nick Leeson dan dagangan tersembunyi di Singapura yang meruntuhkan bank saudagar tertua Britain pada 1995.', region: 'Global', ref: 'https://en.wikipedia.org/wiki/Special:Search?search=Barings%20Bank%20collapse', hook_count: 0 },
+    { id: 'tony', niche: 'Tokoh: Kejayaan & Kegagalan', title: 'Tony Fernandes: Syarikat Penerbangan dengan Harga RM1', synopsis: 'Kisah pengambilalihan AirAsia yang berhutang pada 2001 dan perjalanannya selepas itu.', region: 'Malaysia', ref: 'https://en.wikipedia.org/wiki/Special:Search?search=Tony%20Fernandes', hook_count: 0 },
+    { id: 'nokia', niche: 'Syarikat: Kebangkitan & Kejatuhan', title: 'Nokia: Raja Telefon yang Terlepas Era Pintar', synopsis: 'Bagaimana pengeluar telefon terbesar dunia tewas kepada iPhone dan Android.', region: 'EU', ref: 'https://en.wikipedia.org/wiki/Special:Search?search=Nokia', hook_count: 1, hook_at: new Date(Date.now() - 6 * 3600e3).toISOString(), hook_title: 'Nokia lancar rangkaian 6G (contoh)', hook_url: 'https://example.com/contoh/nokia', hook_source: 'The Star' },
+    { id: 'milo', niche: 'Asal-usul Brand', title: 'Milo: Minuman Australia yang Jadi Ikon Malaysia', synopsis: 'Asal-usul Milo dan kenapa ia begitu popular di Malaysia.', region: 'Malaysia', ref: 'https://en.wikipedia.org/wiki/Special:Search?search=Milo%20(drink)', hook_count: 0 },
+    { id: 'macau', niche: 'Penipuan & Scam', title: 'Macau Scam: Bagaimana Sindiket Menipu Rakyat Malaysia', synopsis: 'Modus operandi panggilan palsu dan cara melindungi diri.', region: 'Malaysia', ref: 'https://en.wikipedia.org/wiki/Special:Search?search=Macau%20scam', hook_count: 0 },
+    { id: 'antwerp', niche: 'Rompakan & Heist', title: 'Rompakan Berlian Antwerp 2003', synopsis: 'Rompakan bilik kebal yang dianggap paling selamat di dunia.', region: 'EU', ref: 'https://en.wikipedia.org/wiki/Special:Search?search=Antwerp%20diamond%20heist', hook_count: 0 }
+  ];
+}
