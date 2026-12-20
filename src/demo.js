@@ -1,0 +1,56 @@
+// Data contoh untuk mencuba terminal sebelum disambung ke Apps Script. Bukan berita sebenar.
+const RAW = [
+  ['Banjir kilat landa tiga daerah di Johor, ratusan dipindahkan', 'Malaysia', 'Bencana', 'Bernama', 'https://www.bernama.com/contoh/banjir-johor', 50, 7, 'BREAKING, TRENDING', false],
+  ['Bank Negara umum keputusan OPR petang ini', 'Malaysia', 'Kewangan', 'The Edge Malaysia', 'https://theedgemalaysia.com/contoh/opr', 95, 5, 'KADAR FAEDAH, TRENDING', false],
+  ['Yen moves after Bank of Japan statement', 'Jepun', 'Kewangan', 'The Japan Times Business', 'https://www.japantimes.co.jp/contoh/yen-boj', 170, 3, 'KADAR FAEDAH', false],
+  ['Korean chip stocks extend rally for third day', 'Korea', 'Kewangan', 'KED Global', 'https://www.kedglobal.com/contoh/chip-rally', 230, 2, '', false],
+  ['ASEAN foreign ministers discuss South China Sea tensions', 'ASEAN', 'Geopolitik', 'CNA Asia', 'https://www.channelnewsasia.com/contoh/asean', 250, 4, '', false],
+  ['Premier League: reaction after last night\'s big match', 'UK', 'Sukan', 'Sky Sports Football', 'https://www.skysports.com/contoh/epl', 360, 4, '', false],
+  ['Show HN: open-source AI tool takes off', 'Global', 'Teknologi', 'Hacker News', 'https://news.ycombinator.com/contoh', 300, 1, '', false],
+  ['Wall Street closes mixed after inflation data', 'Amerika Utara', 'Kewangan', 'CNBC', 'https://www.cnbc.com/contoh/wall-street', 420, 3, '', false],
+  ['Ceasefire talks resume this week', 'Timur Tengah', 'Geopolitik', 'Al Jazeera', 'https://www.aljazeera.com/contoh/ceasefire', 480, 3, '', false],
+  ['China announces new consumer stimulus measures', 'China', 'Kewangan', 'SCMP Business', 'https://www.scmp.com/contoh/stimulus', 540, 3, '', false],
+  ['JKR tutup tiga laluan susulan banjir kilat', 'Malaysia', 'Bencana', 'Harian Metro', 'https://www.hmetro.com.my/contoh/jkr', 12, 1, '', false],
+  ['Ringgit dibuka stabil menjelang keputusan OPR', 'Malaysia', 'Kewangan', 'The Edge Malaysia', 'https://theedgemalaysia.com/contoh/ringgit', 25, 2, 'KADAR FAEDAH', false],
+  ['Asian markets open higher as investors weigh rate outlook', 'UK', 'Kewangan', 'Financial Times', 'https://www.ft.com/content/contoh-asian-markets', 32, 2, '', true],
+  ['Startup Malaysia terima dana Siri A', 'Malaysia', 'Teknologi', 'Vulcan Post', 'https://vulcanpost.com/contoh/siri-a', 40, 1, '', false],
+  ['Chip stocks extend rally on memory demand', 'Amerika Utara', 'Kewangan', 'Bloomberg', 'https://www.bloomberg.com/news/contoh-chip', 55, 2, '', true],
+  ['Fed officials signal patience on next move', 'Amerika Utara', 'Kewangan', 'WSJ Markets', 'https://www.wsj.com/economy/contoh-fed', 70, 3, 'KADAR FAEDAH', true],
+  ['Analisis: kesan tarif baharu kepada rantaian bekalan ASEAN', 'Global', 'Geopolitik', 'The Diplomat', 'https://thediplomat.com/contoh/tarif', 80, 1, '', false],
+  ['Japan exporters brace for yen swings', 'Jepun', 'Kewangan', 'Nikkei Asia', 'https://asia.nikkei.com/contoh/yen', 120, 1, '', true],
+  ['Telefon baharu dilancar di Malaysia minggu depan', 'Malaysia', 'Teknologi', 'Lowyat.NET', 'https://www.lowyat.net/contoh/telefon', 180, 1, '', false],
+  ['Netizen tular video aksi berani penghantar makanan di Selangor', 'Malaysia', 'Viral', 'SAYS', 'https://says.com/my/contoh/tular', 190, 2, '', false],
+  ['Taiwan factory orders beat forecasts', 'Taiwan', 'Kewangan', 'Focus Taiwan (CNA)', 'https://focustaiwan.tw/contoh', 260, 1, '', false],
+  ['Australia weighs new housing measures', 'Australia', 'Semasa', 'ABC News', 'https://www.abc.net.au/contoh', 600, 2, '', false],
+  ['Harimau Malaya umum skuad untuk kelayakan', 'Malaysia', 'Sukan', 'Stadium Astro', 'https://stadiumastro.com/contoh', 640, 2, '', false],
+  ['ECB holds rates steady, signals caution', 'EU', 'Kewangan', 'European Central Bank (ECB)', 'https://www.ecb.europa.eu/contoh', 700, 4, 'KADAR FAEDAH', false]
+];
+
+export function demoData() {
+  const now = Date.now();
+  const iso = (t) => new Date(t).toISOString().replace(/\.\d{3}Z$/, 'Z');
+  const articles = RAW.map(([title, region, category, source, url, minsAgo, count, label, paid], i) => {
+    const pub = now - minsAgo * 60000;
+    const others = Array.from({ length: Math.max(0, count - 1) }, (_, k) => ({
+      source: ['The Star', 'Malay Mail', 'Bloomberg', 'Reuters Business', 'BBC News Business', 'CNA Asia'][k % 6],
+      url: `https://example.com/contoh-${i}-${k}`
+    }));
+    const score = Math.max(20, Math.round(95 - minsAgo / 9 + count * 4));
+    return {
+      id: `demo${i}`, title, url, source, region, category, type: category === 'Teknologi' ? 'feature' : 'news',
+      summary: 'Ringkasan contoh dari suapan RSS. Dalam app sebenar, ini datang terus dari portal.',
+      published_at: iso(pub), expires_at: iso(pub + 24 * 3600000), sources_count: count, other_sources: others,
+      score, labels: label ? label.split(', ') : [], paid
+    };
+  }).sort((a, b) => b.score - a.score);
+  const byRegion = {}; const byCategory = {};
+  articles.forEach((a) => { byRegion[a.region] = (byRegion[a.region] || 0) + 1; byCategory[a.category] = (byCategory[a.category] || 0) + 1; });
+  return {
+    demo: true,
+    updated_at: iso(now - 4 * 60000),
+    stats: { total: articles.length, byRegion, byCategory, breaking: articles.filter((a) => a.labels.includes('BREAKING')).length },
+    trends: ['banjir johor', 'opr', 'epl', 'harga minyak', 'yen', 'iphone'].map((term, i) => ({ rank: i + 1, term, traffic: ['200K+', '50K+', '100K+', '20K+', '10K+', '10K+'][i] })),
+    sources: { total: 109, active: 106, failing: 3 },
+    articles
+  };
+}

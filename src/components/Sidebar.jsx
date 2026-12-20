@@ -1,0 +1,47 @@
+import React from 'react';
+import { catColor } from '../lib.js';
+
+const VIEWS = [
+  ['radar', '◎', 'Radar berita global'],
+  ['latest', '☰', 'Berita terkini'],
+  ['viral', '▲', 'Viral sekarang'],
+  ['gap', '◆', 'Pengesan jurang']
+];
+
+export default function Sidebar({ view, setView, total, viralCount, gapCount, categories, category, setCategory, sources }) {
+  const counts = { radar: total, latest: total, viral: viralCount, gap: gapCount };
+  const health = sources?.total ? Math.round(((sources.active - sources.failing) / sources.total) * 100) : 0;
+  return (
+    <aside className="sidebar">
+      <nav aria-label="Paparan" className="nav">
+        {VIEWS.map(([key, icon, label]) => (
+          <button key={key} className={view === key ? 'active' : ''} aria-pressed={view === key} onClick={() => setView(key)}>
+            <span><span className="nav-icon" aria-hidden="true">{icon}</span>{label}</span>
+            <span className={`count ${key === 'viral' ? 'warn' : key === 'gap' ? 'good' : ''}`}>{counts[key]}</span>
+          </button>
+        ))}
+      </nav>
+
+      <div className="side-label">KATEGORI</div>
+      <nav aria-label="Kategori" className="nav cats">
+        <button className={!category ? 'active' : ''} aria-pressed={!category} onClick={() => setCategory('')}>
+          <span><span className="cat-dot" style={{ background: '#93A4B8' }} />Semua</span><span className="count">{total}</span>
+        </button>
+        {categories.map(([c, n]) => (
+          <button key={c} className={category === c ? 'active' : ''} aria-pressed={category === c} onClick={() => setCategory(category === c ? '' : c)}>
+            <span><span className="cat-dot" style={{ background: catColor(c) }} />{c}</span><span className="count">{n}</span>
+          </button>
+        ))}
+      </nav>
+
+      {sources && (
+        <div className="card health">
+          <div className="side-label flush">KESIHATAN SUMBER</div>
+          <div className="big">{sources.active - sources.failing}<span className="muted small"> / {sources.total}</span></div>
+          <div className="bar"><div style={{ width: `${health}%` }} /></div>
+          <div className="muted small">{sources.failing} suapan gagal pada kitaran terakhir</div>
+        </div>
+      )}
+    </aside>
+  );
+}

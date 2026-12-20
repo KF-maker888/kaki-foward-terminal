@@ -1,0 +1,45 @@
+import React, { useState } from 'react';
+import { claudeDesktopLink, copyAndOpenClaude, isMobile } from '../lib.js';
+
+const KINDS = [['seo', 'Jana SEO'], ['poster', 'Poster'], ['video', 'Skrip video']];
+
+/**
+ * Tiada apa dijana secara automatik.
+ * Desktop: membuka Claude Desktop dengan prompt siap diisi; anda tekan Hantar sendiri.
+ * Telefon / tiada Claude Desktop: salin prompt dan buka claude.ai, kemudian tampal.
+ */
+export default function ClaudeButtons({ article, compact = false }) {
+  const [copied, setCopied] = useState('');
+  const mobile = isMobile();
+  const kinds = compact ? KINDS.slice(0, 1) : KINDS;
+
+  async function copyOpen(kind) {
+    await copyAndOpenClaude(kind, article);
+    setCopied(kind);
+    setTimeout(() => setCopied(''), 4000);
+  }
+
+  return (
+    <div className={`claude-btns ${compact ? 'compact' : ''}`}>
+      {kinds.map(([kind, label], i) =>
+        mobile ? (
+          <button key={kind} className={`cbtn ${i === 0 ? 'primary' : ''}`} onClick={() => copyOpen(kind)}>
+            {i === 0 && <span className="cdot" aria-hidden="true" />}
+            {copied === kind ? 'Prompt disalin, tampal di Claude' : compact ? 'Jana' : `${label} dengan Claude`}
+          </button>
+        ) : (
+          <a key={kind} className={`cbtn ${i === 0 ? 'primary' : ''}`} href={claudeDesktopLink(kind, article)}
+            title="Buka Claude Desktop dengan prompt siap diisi. Tiada apa dijana sehingga anda tekan Hantar.">
+            {i === 0 && <span className="cdot" aria-hidden="true" />}
+            {compact ? 'Jana' : i === 0 ? `${label} dengan Claude` : label}
+          </a>
+        )
+      )}
+      {!mobile && !compact && (
+        <button className="cbtn ghost" onClick={() => copyOpen('seo')} title="Untuk claude.ai di pelayar: salin prompt SEO dan buka Claude">
+          {copied === 'seo' ? 'Disalin ✓' : 'Salin prompt'}
+        </button>
+      )}
+    </div>
+  );
+}

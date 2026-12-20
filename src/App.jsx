@@ -1,0 +1,152 @@
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { fetchNews, loadSettings, saveSettings } from './lib.js';
+import { demoData } from './demo.js';
+import Header from './components/Header.jsx';
+import Ticker from './components/Ticker.jsx';
+import Sidebar from './components/Sidebar.jsx';
+import Carousel from './components/Carousel.jsx';
+import Feed from './components/Feed.jsx';
+import RightPanel from './components/RightPanel.jsx';
+import Settings from './components/Settings.jsx';
+
+const REFRESH_MS = 5 * 60 * 1000;
+
+// Portal Malaysia: dipakai oleh Pengesan Jurang (cerita yang belum diliput mana-mana portal Malaysia)
+const MY_PORTALS = [
+  'bernama', 'malay mail', 'the star', 'malaysiakini', 'free malaysia today', 'fmt', 'thesun', 'kosmo',
+  'harian metro', 'berita harian', 'sinar harian', 'astro awani', 'malaysianow', 'borneo post', 'says',
+  'lowyat', 'technave', 'soyacincau', 'the edge', 'businesstoday', 'malaysian reserve', 'nst',
+  'new straits times', 'stadium astro', 'utusan', 'bharian', 'hmetro'
+];
+const isMyPortal = (name = '') => MY_PORTALS.some((p) => name.toLowerCase().includes(p));
+export const isGap = (a) =>
+  a.region !== 'Malaysia' && !isMyPortal(a.source) && !(a.other_sources || []).some((o) => isMyPortal(o.source));
+
+export default function App() {
+  const [settings, setSettings] = useState(loadSettings);
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [showSettings, setShowSettings] = useState(false);
+  const [now, setNow] = useState(Date.now());
+
+  const [view, setView] = useState('radar');       // radar | latest | viral | gap
+  const [region, setRegion] = useState('');
+  const [category, setCategory] = useState('');
+  const [query, setQuery] = useState('');
+  const [sort, setSort] = useState('latest');
+  const [typeTab, setTypeTab] = useState('all');   // all | news | feature
+  const [paidOnly, setPaidOnly] = useState(false);
+
+  const connected = !!(settings.apiUrl && settings.apiKey) || settings.demo;
+
+  const load = useCallback(async () => {
+    if (settings.demo) { setData(demoData()); setError(''); return; }
+    if (!settings.apiUrl || !settings.apiKey) return;
+    setLoading(true);
+    try {
+      setData(await fetchNews(settings));
+      setError('');
+    } catch (e) {
+      setError(`Gagal ambil berita: ${e.message}. Semak URL Apps Script dan API_KEY dalam Tetapan.`);
+    } finally {
+      setLoading(false);
+      setNow(Date.now());
+    }
+  }, [settings]);
+
+  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    const t = setInterval(load, REFRESH_MS);
+    const c = setInterval(() => setNow(Date.now()), 60000);
+    return () => { clearInterval(t); clearInterval(c); };
+  }, [load]);
+
+  const articles = data?.articles || [];
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    let list = articles.filter((a) =>
+      (!region || a.region === region) &&
+      (!category || a.category === category) &&
+      (typeTab === 'all' || a.type === typeTab) &&
+      (!paidOnly || a.paid) &&
+      (!q || `${a.title} ${a.summary} ${a.source}`.toLowerCase().includes(q))
+    );
+    if (view === 'viral') list = list.filter((a) => (a.labels || []).some((l) => l === 'BREAKING' || l === 'TRENDING') || a.sources_count >= 3);
+    if (view === 'gap') list = list.filter(isGap);
+    const byLatest = (x, y) => (x.published_at < y.published_at ? 1 : -1);
+    const byScore = (x, y) => y.score - x.score || byLatest(x, y);
+    const order = view === 'latest' ? 'latest' : view === 'radar' ? sort : 'score';
+    return [...list].sort(order === 'latest' ? byLatest : byScore);
+  }, [articles, region, category, typeTab, paidOnly, query, view, sort]);
+
+  const top10 = useMemo(
+    () => [...filtered].sort((x, y) => (x.published_at < y.published_at ? 1 : -1)).slice(0, 10),
+    [filtered]
+  );
+
+  const regions = useMemo(() => countBy(articles, 'region'), [articles]);
+  const categories = useMemo(() => countBy(articles, 'category'), [articles]);
+  const gapCount = useMemo(() => articles.filter(isGap).length, [articles]);
+  const viralCount = useMemo(
+    () => articles.filter((a) => (a.labels || []).some((l) => l === 'BREAKING' || l === 'TRENDING') || a.sources_count >= 3).length,
+    [articles]
+  );
+
+  function onSaveSettings(s) {
+    saveSettings(s);
+    setSettings({ ...s });
+    setShowSettings(false);
+  }
+
+  if (!connected || showSettings) {
+    return (
+      <Settings
+        initial={settings}
+        firstRun={!connected}
+        onSave={onSaveSettings}
+        onCancel={connected ? () => setShowSettings(false) : null}
+      />
+    );
+  }
+
+  return (
+    <div className="app">
+      <Header
+        query={query} setQuery={setQuery}
+        region={region} setRegion={setRegion} regions={regions}
+        category={category} setCategory={setCategory} categories={categories}
+        onRefresh={load} loading={loading} updatedAt={data?.updated_at}
+        demo={!!data?.demo} onSettings={() => setShowSettings(true)}
+      />
+      <Ticker articles={articles} />
+      {error && <div className="banner error" role="alert">{error}</div>}
+      <div className="layout">
+        <Sidebar
+          view={view} setView={setView}
+          total={articles.length} viralCount={viralCount} gapCount={gapCount}
+          categories={categories} category={category} setCategory={setCategory}
+          sources={data?.sources}
+        />
+        <main className="center">
+          <Carousel items={top10} now={now} />
+          <Feed
+            items={filtered} now={now} view={view}
+            sort={sort} setSort={setSort}
+            typeTab={typeTab} setTypeTab={setTypeTab}
+            paidOnly={paidOnly} setPaidOnly={setPaidOnly}
+            loading={loading && !data}
+          />
+        </main>
+        <RightPanel data={data} regions={regions} articles={articles} now={now} setRegion={setRegion} />
+      </div>
+    </div>
+  );
+}
+
+function countBy(list, key) {
+  const m = {};
+  list.forEach((a) => { const k = a[key] || 'Lain-lain'; m[k] = (m[k] || 0) + 1; });
+  return Object.entries(m).sort((a, b) => b[1] - a[1]);
+}
