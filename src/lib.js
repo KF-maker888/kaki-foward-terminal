@@ -105,6 +105,16 @@ Guna carian web untuk latar belakang dan data konteks daripada sumber yang boleh
   video: 'Tulis skrip video explainer 45 hingga 60 saat dalam Bahasa Melayu (kira-kira 130 patah perkataan): hook 3 saat, 6 hingga 8 babak dengan cadangan B-roll, teks atas skrin, dan CTA.'
 };
 
+const CAPTION = `CAPTION FB PAGE (untuk dipost bersama poster), dalam satu blok teks siap salin:
+- Baris 1: hook pendek yang sepadan dengan headline poster (boleh 1 emoji di depan)
+- Ringkasan berita 3 hingga 4 ayat, gaya santai pembaca Malaysia, fakta dan angka tepat seperti sumber
+- 3 poin penting bermula dengan "▸"
+- 1 ayat "kenapa ini penting untuk anda"
+- CTA: "Baca kupasan penuh di blog 👉 [PAUTAN BLOG]" (biar placeholder [PAUTAN BLOG] untuk saya ganti)
+- Kredit: "Sumber: <nama portal>"
+- 3 hingga 5 hashtag relevan (contoh #BeritaMalaysia #KakiFoward)
+Maksimum kira-kira 120 patah perkataan, emoji secara sederhana, tiada clickbait palsu.`;
+
 export function buildPrompt(kind, a) {
   const others = (a.other_sources || []).map((o) => `- ${o.source}: ${o.url}`).join('\n');
   const summary = `LANGKAH 0 - RINGKASAN ISI PENTING (buat dahulu, sebelum yang lain)
@@ -118,8 +128,8 @@ Gunakan fakta daripada ringkasan ini untuk semua bahagian seterusnya.
 
 `;
   const ask0 = kind === 'combo'
-    ? `Buat DUA perkara untuk cerita di bawah, ikut turutan.\n\nBAHAGIAN 1 - ARTIKEL SEO\n${ASKS.seo}\n\nBAHAGIAN 2 - POSTER CANVA (guna fakta yang sama dengan artikel)\n${ASKS.poster}`
-    : ASKS[kind];
+    ? `Buat TIGA perkara untuk cerita di bawah, ikut turutan.\n\nBAHAGIAN 1 - ARTIKEL SEO\n${ASKS.seo}\n\nBAHAGIAN 2 - POSTER CANVA (guna fakta yang sama dengan artikel)\n${ASKS.poster}\n\nBAHAGIAN 3 - ${CAPTION}`
+    : kind === 'poster' ? `${ASKS.poster}\n\nKEMUDIAN - ${CAPTION}` : ASKS[kind];
   const ask = summary + ask0;
   return `${ask}
 
