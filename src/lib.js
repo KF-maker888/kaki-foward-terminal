@@ -68,10 +68,21 @@ export const catColor = (c) => CAT_COLORS[c] || '#93A4B8';
 // ---------- prompt Claude (dijana hanya bila butang ditekan) ----------
 const ASKS = {
   seo: 'Tulis SEO article dalam Bahasa Melayu untuk pembaca Malaysia. Beri: 5 cadangan tajuk (maks 60 aksara), meta description (maks 155 aksara), kata kunci utama + 5 sokongan, rangka H2/H3, artikel penuh kira-kira 800 patah perkataan yang ditulis semula sepenuhnya, 3 soalan People Also Ask, dan senarai sumber untuk dipautkan.',
-  poster: `Reka poster berita dalam Canva menggunakan connector Canva (jika belum disambung, beritahu saya dan berikan brief sahaja).
-Gaya: terminal kewangan ala Bloomberg - latar hitam pekat, tajuk besar putih tebal, aksen oren/amber, label kecil huruf besar fon monospace (contoh "MALAYSIA · KEWANGAN · BREAKING"), garis grid nipis, angka utama besar berwarna amber, tiada foto stok. Jangan guna logo, nama atau tanda dagang Bloomberg; jenama poster ialah "KAKI FOWARD".
-Isi: tajuk maksimum 8 perkataan dalam Bahasa Melayu, 3 fakta ringkas (angka hanya jika ada dalam sumber), kredit sumber kecil di bawah, tarikh.
-Saiz: buat dua reka bentuk, 1080x1080 (feed) dan 1080x1920 (story/reels). Selepas siap, beri pautan Canva untuk saya edit.`,
+  poster: `Buat poster berita dalam Canva menggunakan connector Canva, berdasarkan dua reka bentuk induk saya. JANGAN ubah reka bentuk induk dan JANGAN reka susun atur baru.
+1. Guna copy-design untuk membuat salinan:
+   - Induk 1080x1080 (feed): DAHeSP2Wuf8
+   - Induk 1080x1920 (story): DAHeSCrxyfw
+2. Dalam setiap salinan, ganti teks sahaja (replace_text, tukar di tempat yang sama, jangan tambah atau buang elemen):
+   - "Tajuk berita di sini, maksimum lapan perkataan sahaja" -> tajuk BM maksimum 8 perkataan
+   - "BREAKING" -> BREAKING / TERKINI / ANALISIS / KADAR FAEDAH (pilih yang sesuai, maksimum 12 aksara)
+   - "MALAYSIA · KEWANGAN" -> WILAYAH · KATEGORI cerita ini, huruf besar
+   - "00.0%" -> angka utama dari sumber (contoh 3.00%, RM1.2B, +4.5%). Jika sumber tiada angka, guna tahun atau masa kejadian; jangan reka angka
+   - "LABEL ANGKA UTAMA" -> maksud angka itu, huruf besar, maksimum 30 aksara
+   - Tiga baris "Fakta ... ringkas dari sumber" -> 3 fakta, maksimum 45 aksara setiap satu (kekalkan "▸ " di depan)
+   - "SUMBER: NAMA PORTAL" -> SUMBER: nama portal (huruf besar)
+   - "21 DIS 2026 · 08:00 MYT" -> tarikh dan masa terbit dalam waktu Malaysia
+3. Tajuk reka bentuk: "KF Poster - <tajuk ringkas>". Semak thumbnail: tiada teks bertindih atau terkeluar. Jika tajuk terlalu panjang, pendekkan tajuk, jangan kecilkan fon.
+4. Beri saya dua pautan edit Canva. Jangan guna logo atau nama Bloomberg.`,
   video: 'Tulis skrip video explainer 45 hingga 60 saat dalam Bahasa Melayu (kira-kira 130 patah perkataan): hook 3 saat, 6 hingga 8 babak dengan cadangan B-roll, teks atas skrin, dan CTA.'
 };
 
