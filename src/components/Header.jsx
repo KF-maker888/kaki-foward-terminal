@@ -8,7 +8,7 @@ export default function Header({
   return (
     <header className="header">
       <div className="brand">
-        <div className="logo" aria-hidden="true">KF</div>
+        <img className="logo" src="/icons/icon-192.png" alt="" width="36" height="36" />
         <div>
           <div className="brand-name">KAKI FOWARD</div>
           <div className="brand-sub">INTELLIGENCE TERMINAL</div>
