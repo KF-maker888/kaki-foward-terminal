@@ -81,10 +81,7 @@ export default function App() {
     return [...list].sort(order === 'latest' ? byLatest : byScore);
   }, [articles, region, category, typeTab, paidOnly, query, view, sort]);
 
-  const top10 = useMemo(
-    () => [...filtered].sort((x, y) => (x.published_at < y.published_at ? 1 : -1)).slice(0, 10),
-    [filtered]
-  );
+  const top10 = useMemo(() => pickCarousel(filtered), [filtered]);
 
   const regions = useMemo(() => countBy(articles, 'region'), [articles]);
   const categories = useMemo(() => countBy(articles, 'category'), [articles]);
@@ -143,6 +140,31 @@ export default function App() {
       </div>
     </div>
   );
+}
+
+/**
+ * Carousel 10 berita:
+ *  A) hanya cerita "panas": dilapor 2+ portal, atau berlabel BREAKING
+ *  B) keutamaan Malaysia: sekurang-kurangnya 5 berita Malaysia (jika ada), baki berita global terkini
+ * Jika cerita panas kurang dari 10, baki diisi dengan berita terkini biasa (Malaysia dahulu).
+ */
+export function pickCarousel(list, size = 10, myQuota = 5) {
+  const latest = [...list].sort((x, y) => (x.published_at < y.published_at ? 1 : -1));
+  const hot = (a) => a.sources_count >= 2 || (a.labels || []).includes('BREAKING');
+  const isMy = (a) => a.region === 'Malaysia';
+  const picked = [];
+  const take = (pred, max) => {
+    for (const a of latest) {
+      if (picked.length >= size || max <= 0) break;
+      if (!picked.includes(a) && pred(a)) { picked.push(a); max -= 1; }
+    }
+  };
+  take((a) => hot(a) && isMy(a), myQuota);          // B: Malaysia panas dahulu
+  take((a) => hot(a) && !isMy(a), size);            // A: global panas
+  take((a) => hot(a), size);                        // baki panas (Malaysia lebih)
+  take((a) => isMy(a), size);                       // tiada cukup panas: Malaysia terkini
+  take(() => true, size);                           // akhir sekali: apa-apa terkini
+  return picked.sort((x, y) => (x.published_at < y.published_at ? 1 : -1));
 }
 
 function countBy(list, key) {

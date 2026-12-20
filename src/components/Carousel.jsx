@@ -40,7 +40,7 @@ export default function Carousel({ items, now }) {
   return (
     <section aria-roledescription="carousel" aria-label="10 berita terkini">
       <div className="section-head">
-        <h1>KF TOP STORIES <span className="muted normal">· 10 terkini</span></h1>
+        <h1>KF TOP STORIES <span className="muted normal">· 10 terhangat &amp; terkini</span></h1>
         <span className="mono muted small">AUTO UPDATE · 15 MIN</span>
       </div>
       <div
