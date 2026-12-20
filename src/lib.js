@@ -88,7 +88,10 @@ const ASKS = {
 
 export function buildPrompt(kind, a) {
   const others = (a.other_sources || []).map((o) => `- ${o.source}: ${o.url}`).join('\n');
-  return `${ASKS[kind]}
+  const ask = kind === 'combo'
+    ? `Buat DUA perkara untuk cerita di bawah, ikut turutan.\n\nBAHAGIAN 1 - ARTIKEL SEO\n${ASKS.seo}\n\nBAHAGIAN 2 - POSTER CANVA (guna fakta yang sama dengan artikel)\n${ASKS.poster}`
+    : ASKS[kind];
+  return `${ask}
 
 CERITA
 Tajuk: ${a.title}
