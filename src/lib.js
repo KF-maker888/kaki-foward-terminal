@@ -75,7 +75,10 @@ Kemudian beri PAKEJ BLOGGER, siap untuk disalin:
 - LABEL: 3 hingga 5 label dipisahkan koma (contoh: Kewangan, Malaysia, OPR)
 - PENERANGAN CARIAN (search description): maks 150 aksara
 - PERMALINK TERSUAI: slug pendek huruf kecil dengan sengkang, tanpa tarikh
-- HTML: satu blok kod \`\`\`html sahaja, untuk ditampal dalam paparan HTML Blogger. Guna hanya <h2>, <h3>, <p>, <ul>, <li>, <strong>, <a>, <blockquote>. Tiada <html>, <head>, <body>, <h1>, <style>, <script> atau inline style. Artikel ialah KUPASAN PROFESIONAL kira-kira 1,200 hingga 1,500 patah perkataan, ditulis semula sepenuhnya, bukan sekadar ulang poin berita. Struktur H2:
+- ALT TEXT POSTER: satu ayat deskriptif (maks 120 aksara) mengandungi kata kunci utama, untuk gambar poster
+- HTML: satu blok kod \`\`\`html sahaja, untuk ditampal dalam paparan HTML Blogger. BARIS PERTAMA mesti tepat seperti ini dan dikhaskan untuk poster yang saya muat naik sendiri (jangan ubah, jangan letak apa-apa sebelumnya):
+<p style="text-align: center;"><b>[MASUKKAN POSTER DI SINI · saiz Extra Large · padam teks ini]</b></p>
+Selepas baris itu baru mula artikel. Guna hanya <h2>, <h3>, <p>, <ul>, <li>, <strong>, <a>, <blockquote>. Tiada <html>, <head>, <body>, <h1>, <style>, <script> atau inline style (kecuali baris pertama poster di atas). Artikel ialah KUPASAN PROFESIONAL kira-kira 1,200 hingga 1,500 patah perkataan, ditulis semula sepenuhnya, bukan sekadar ulang poin berita. Struktur H2:
   1. Apa yang berlaku (ringkas, fakta utama)
   2. Latar belakang: bagaimana isu ini bermula, peristiwa atau data terdahulu yang berkaitan
   3. Kenapa ia penting: konteks lebih besar (ekonomi, politik, industri atau serantau) dan perbandingan dengan negara atau tempoh lain jika relevan
