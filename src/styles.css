@@ -42,6 +42,7 @@ code { font-family: var(--mono); font-size: 12px; background: #111B28; padding: 
 .btn.more { width: 100%; justify-content: center; margin-top: 12px; }
 .spin { animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+.live.stale { color: var(--warn); }
 .live { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 12px; color: var(--good); }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); }
 .badge-demo { font-size: 10px; font-weight: 700; color: var(--warn); border: 1px solid #92400E; border-radius: 999px; padding: 3px 8px; }

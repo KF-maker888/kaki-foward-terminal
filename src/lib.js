@@ -49,9 +49,13 @@ export function left(iso, now = Date.now()) {
   return `tamat ${Math.floor(m / 60)}j`;
 }
 
-export function clock(iso) {
+export const TZ = 'Asia/Kuala_Lumpur';
+
+export function clock(iso, withSeconds = false) {
   if (!iso) return '—';
-  return new Date(iso).toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' });
+  const opt = { hour: '2-digit', minute: '2-digit', timeZone: TZ };
+  if (withSeconds) opt.second = '2-digit';
+  return new Date(iso).toLocaleTimeString('ms-MY', opt);
 }
 
 // ---------- warna kategori ----------

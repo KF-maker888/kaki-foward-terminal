@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { clock } from '../lib.js';
 
 export default function Header({
@@ -39,14 +39,28 @@ export default function Header({
         <span className="hide-sm">{loading ? 'Memuat…' : 'Muat semula'}</span>
       </button>
 
-      <span className="live" title={`Data dikemas kini ${clock(updatedAt)}`}>
-        <span className="dot" />LIVE <span className="muted">· {clock(updatedAt)}</span>
-      </span>
+      <LiveClock updatedAt={updatedAt} />
       {demo && <span className="badge-demo">DATA CONTOH</span>}
 
       <button className="btn icon" onClick={onSettings} aria-label="Tetapan">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></svg>
       </button>
     </header>
+  );
+}
+
+function LiveClock({ updatedAt }) {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const t = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(t);
+  }, []);
+  const mins = updatedAt ? Math.max(0, Math.round((now - new Date(updatedAt)) / 60000)) : null;
+  const stale = mins != null && mins > 35;
+  return (
+    <span className={`live${stale ? ' stale' : ''}`} title={`Data terakhir dikumpul ${clock(updatedAt)} (waktu Malaysia)`}>
+      <span className="dot" />{clock(now.toISOString(), true)}
+      <span className="muted">· data {mins == null ? '—' : mins < 1 ? 'baru' : `${mins}m lalu`}</span>
+    </span>
   );
 }
