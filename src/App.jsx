@@ -11,14 +11,24 @@ import Settings from './components/Settings.jsx';
 
 const REFRESH_MS = 5 * 60 * 1000;
 
-// Portal Malaysia: dipakai oleh Pengesan Jurang (cerita yang belum diliput mana-mana portal Malaysia)
-const MY_PORTALS = [
-  'bernama', 'malay mail', 'the star', 'malaysiakini', 'free malaysia today', 'fmt', 'thesun', 'kosmo',
-  'harian metro', 'berita harian', 'sinar harian', 'astro awani', 'malaysianow', 'borneo post', 'says',
-  'lowyat', 'technave', 'soyacincau', 'the edge', 'businesstoday', 'malaysian reserve', 'nst',
-  'new straits times', 'stadium astro', 'utusan', 'bharian', 'hmetro'
-];
-const isMyPortal = (name = '') => MY_PORTALS.some((p) => name.toLowerCase().includes(p));
+// Portal Malaysia (sama seperti sources.csv, wilayah Malaysia). Dipakai oleh kategori "Malaysia" dan Pengesan Jurang.
+const MY_PORTAL_NAMES = new Set([
+  'bernama', 'bernama bm', 'malay mail', 'the star', 'malaysiakini', 'malaysiakini bm', 'free malaysia today', 'thesun',
+  'kosmo', 'harian metro', 'berita harian', 'sinar harian', 'astro awani', 'malaysianow', 'borneo post', 'says',
+  'lowyat.net', 'technave', 'soyacincau', 'the edge malaysia', 'businesstoday malaysia', 'the malaysian reserve',
+  'stadium astro', 'the star business', 'malay mail money', 'nst business', 'bernama business', 'bank negara malaysia',
+  'new straits times', 'nst', 'utusan malaysia', 'free malaysia today (fmt)'
+]);
+const isMyPortal = (name = '') => MY_PORTAL_NAMES.has(name.trim().toLowerCase());
+export const MY_CAT = '__MY__';
+/** Versi cerita untuk paparan Malaysia: guna penerbit Malaysia (wakil, atau portal Malaysia dalam senarai portal lain). */
+export const myVersion = (a) => {
+  if (isMyPortal(a.source)) return a;
+  const o = (a.other_sources || []).find((x) => isMyPortal(x.source));
+  if (!o) return null;
+  return { ...a, source: o.source, url: o.url, via: a.source,
+    other_sources: [{ source: a.source, url: a.url }, ...(a.other_sources || []).filter((x) => x !== o)] };
+};
 export const isGap = (a) =>
   a.region !== 'Malaysia' && !isMyPortal(a.source) && !(a.other_sources || []).some((o) => isMyPortal(o.source));
 
@@ -66,9 +76,11 @@ export default function App() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    let list = articles.filter((a) =>
+    const base = category === MY_CAT ? articles.map(myVersion).filter(Boolean) : articles;
+    const seenUrl = new Set();
+    let list = base.filter((a) => (seenUrl.has(a.url) ? false : seenUrl.add(a.url))).filter((a) =>
       (!region || a.region === region) &&
-      (!category || a.category === category) &&
+      (!category || category === MY_CAT || a.category === category) &&
       (typeTab === 'all' || a.type === typeTab) &&
       (!paidOnly || a.paid) &&
       (!q || `${a.title} ${a.summary} ${a.source}`.toLowerCase().includes(q))
@@ -86,6 +98,7 @@ export default function App() {
   const regions = useMemo(() => countBy(articles, 'region'), [articles]);
   const categories = useMemo(() => countBy(articles, 'category'), [articles]);
   const gapCount = useMemo(() => articles.filter(isGap).length, [articles]);
+  const myCount = useMemo(() => articles.filter((a) => myVersion(a)).length, [articles]);
   const viralCount = useMemo(
     () => articles.filter((a) => (a.labels || []).some((l) => l === 'BREAKING' || l === 'TRENDING') || a.sources_count >= 3).length,
     [articles]
@@ -123,7 +136,7 @@ export default function App() {
         <Sidebar
           view={view} setView={setView}
           total={articles.length} viralCount={viralCount} gapCount={gapCount}
-          categories={categories} category={category} setCategory={setCategory}
+          categories={categories} category={category} setCategory={setCategory} myCount={myCount}
           sources={data?.sources}
         />
         <main className="center">

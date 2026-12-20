@@ -31,6 +31,7 @@ export default function Header({
       <label htmlFor="cat" className="sr-only">Kategori</label>
       <select id="cat" value={category} onChange={(e) => setCategory(e.target.value)}>
         <option value="">Semua kategori</option>
+        <option value="__MY__">Portal Malaysia</option>
         {categories.map(([c, n]) => <option key={c} value={c}>{c} ({n})</option>)}
       </select>
 

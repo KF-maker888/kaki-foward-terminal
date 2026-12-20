@@ -8,7 +8,7 @@ const VIEWS = [
   ['gap', '◆', 'Pengesan jurang']
 ];
 
-export default function Sidebar({ view, setView, total, viralCount, gapCount, categories, category, setCategory, sources }) {
+export default function Sidebar({ view, setView, total, viralCount, gapCount, categories, category, setCategory, sources, myCount = 0 }) {
   const counts = { radar: total, latest: total, viral: viralCount, gap: gapCount };
   const health = sources?.total ? Math.round(((sources.active - sources.failing) / sources.total) * 100) : 0;
   return (
@@ -26,6 +26,10 @@ export default function Sidebar({ view, setView, total, viralCount, gapCount, ca
       <nav aria-label="Kategori" className="nav cats">
         <button className={!category ? 'active' : ''} aria-pressed={!category} onClick={() => setCategory('')}>
           <span><span className="cat-dot" style={{ background: '#93A4B8' }} />Semua</span><span className="count">{total}</span>
+        </button>
+        <button className={category === '__MY__' ? 'active' : ''} aria-pressed={category === '__MY__'} onClick={() => setCategory(category === '__MY__' ? '' : '__MY__')}
+          title="Berita dari portal Malaysia sahaja. Satu cerita sekali, dari portal yang menerbitkannya dahulu.">
+          <span><span className="cat-dot" style={{ background: '#FA3D01' }} />Malaysia</span><span className="count">{myCount}</span>
         </button>
         {categories.map(([c, n]) => (
           <button key={c} className={category === c ? 'active' : ''} aria-pressed={category === c} onClick={() => setCategory(category === c ? '' : c)}>
