@@ -95,9 +95,20 @@ Kemudian beri PAKEJ BLOGGER, siap untuk disalin:
 
 export function buildPrompt(kind, a) {
   const others = (a.other_sources || []).map((o) => `- ${o.source}: ${o.url}`).join('\n');
-  const ask = kind === 'combo'
+  const summary = `LANGKAH 0 - RINGKASAN ISI PENTING (buat dahulu, sebelum yang lain)
+Buka dan baca URL sumber, kemudian beri ringkasan dalam Bahasa Melayu:
+- Satu ayat inti: apa yang berlaku
+- 5 hingga 7 poin isi penting: siapa, apa, bila, di mana, kenapa, dan angka utama (hanya angka yang ada dalam sumber)
+- Kesan kepada rakyat Malaysia (jika berkaitan)
+- Apa yang belum disahkan atau masih berkembang
+Jika URL sumber tidak dapat dibuka (contohnya berbayar), beritahu saya dan guna sumber lain yang disenaraikan sahaja; jangan reka fakta.
+Gunakan fakta daripada ringkasan ini untuk semua bahagian seterusnya.
+
+`;
+  const ask0 = kind === 'combo'
     ? `Buat DUA perkara untuk cerita di bawah, ikut turutan.\n\nBAHAGIAN 1 - ARTIKEL SEO\n${ASKS.seo}\n\nBAHAGIAN 2 - POSTER CANVA (guna fakta yang sama dengan artikel)\n${ASKS.poster}`
     : ASKS[kind];
+  const ask = summary + ask0;
   return `${ask}
 
 CERITA
