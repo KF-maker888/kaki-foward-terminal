@@ -9,7 +9,7 @@ export default function Settings({ initial, firstRun, onSave, onCancel }) {
     <div className="settings-wrap">
       <form className="settings card" onSubmit={(e) => { e.preventDefault(); if (valid) onSave({ apiUrl, apiKey, demo: false }); }}>
         <div className="brand">
-          <div className="logo" aria-hidden="true">KF</div>
+          <img className="logo" src="/icons/icon-192.png" alt="" width="36" height="36" />
           <div><div className="brand-name">KAKI FOWARD</div><div className="brand-sub">INTELLIGENCE TERMINAL</div></div>
         </div>
         <h1 className="settings-h">{firstRun ? 'Sambung ke data berita anda' : 'Tetapan'}</h1>

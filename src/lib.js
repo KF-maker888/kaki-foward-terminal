@@ -67,7 +67,14 @@ export const catColor = (c) => CAT_COLORS[c] || '#93A4B8';
 
 // ---------- prompt Claude (dijana hanya bila butang ditekan) ----------
 const ASKS = {
-  seo: 'Tulis SEO article dalam Bahasa Melayu untuk pembaca Malaysia. Beri: 5 cadangan tajuk (maks 60 aksara), meta description (maks 155 aksara), kata kunci utama + 5 sokongan, rangka H2/H3, artikel penuh kira-kira 800 patah perkataan yang ditulis semula sepenuhnya, 3 soalan People Also Ask, dan senarai sumber untuk dipautkan.',
+  seo: `Tulis SEO article dalam Bahasa Melayu untuk pembaca Malaysia, untuk diterbitkan di blog Blogger saya.
+Beri dahulu (teks biasa): 5 cadangan tajuk (maks 60 aksara), kata kunci utama + 5 sokongan, dan 3 soalan People Also Ask.
+Kemudian beri PAKEJ BLOGGER, siap untuk disalin:
+- TAJUK POST: tajuk terbaik daripada 5 cadangan
+- LABEL: 3 hingga 5 label dipisahkan koma (contoh: Kewangan, Malaysia, OPR)
+- PENERANGAN CARIAN (search description): maks 150 aksara
+- PERMALINK TERSUAI: slug pendek huruf kecil dengan sengkang, tanpa tarikh
+- HTML: satu blok kod \`\`\`html sahaja, untuk ditampal dalam paparan HTML Blogger. Guna hanya <h2>, <h3>, <p>, <ul>, <li>, <strong>, <a>, <blockquote>. Tiada <html>, <head>, <body>, <h1>, <style>, <script> atau inline style. Artikel kira-kira 800 patah perkataan, ditulis semula sepenuhnya. Akhiri dengan bahagian <h2>Soalan Lazim</h2> (3 soalan PAA) dan <h2>Sumber</h2> yang memaut ke URL sumber dengan target="_blank" rel="noopener nofollow".`,
   poster: `Buat poster berita dalam Canva menggunakan connector Canva, berdasarkan dua reka bentuk induk saya. JANGAN ubah reka bentuk induk dan JANGAN reka susun atur baru.
 1. Guna copy-design untuk membuat salinan:
    - Induk utama, FB Page 4:5 HD 1440x1800: DAHeSGmdq3c
