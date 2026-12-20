@@ -8,6 +8,7 @@ import Carousel from './components/Carousel.jsx';
 import Feed from './components/Feed.jsx';
 import RightPanel from './components/RightPanel.jsx';
 import Settings from './components/Settings.jsx';
+import UrlJana from './components/UrlJana.jsx';
 
 const REFRESH_MS = 5 * 60 * 1000;
 
@@ -140,6 +141,7 @@ export default function App() {
           sources={data?.sources}
         />
         <main className="center">
+          <UrlJana articles={articles} />
           <Carousel items={top10} now={now} />
           <Feed
             items={filtered} now={now} view={view}

@@ -123,12 +123,16 @@ Gunakan fakta daripada ringkasan ini untuk semua bahagian seterusnya.
   const ask = summary + ask0;
   return `${ask}
 
-CERITA
+${a.fromUrl ? `CERITA (URL yang saya tampal sendiri)
+URL: ${a.url}
+Portal: ${a.source}
+Buka URL ini dahulu dan ambil tajuk, tarikh terbit, nama portal dan fakta daripadanya. Jika URL tidak dapat dibuka (contohnya berbayar atau disekat), beritahu saya dan cari laporan berita yang sama daripada portal lain yang boleh dipercayai; jangan teka isi berita.
+` : `CERITA
 Tajuk: ${a.title}
 Ringkasan: ${a.summary || '-'}
 Sumber utama: ${a.source} - ${a.url}${others ? `\nSumber lain:\n${others}` : ''}
 Dilaporkan oleh ${a.sources_count || 1} portal. Masa terbit: ${a.published_at}
-
+`}
 Peraturan: buka dan semak fakta pada URL sumber, jangan salin ayat dari sumber, jangan reka angka atau petikan. Tambah sudut "apa kesannya kepada rakyat Malaysia" jika berkaitan.`;
 }
 

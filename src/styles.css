@@ -198,3 +198,11 @@ code { font-family: var(--mono); font-size: 12px; background: #111B28; padding: 
   .dots button { transition: none; }
   .hero-body, .thumb img { animation: none; }
 }
+
+/* Jana dari URL */
+.urljana { padding: 14px 16px; margin-bottom: 18px; display: flex; flex-direction: column; gap: 10px; }
+.urljana-row { display: flex; align-items: center; gap: 12px; }
+.urljana-row input { flex: 1; min-width: 0; background: var(--bg); border: 1px solid var(--line2); border-radius: 10px; color: inherit; padding: 10px 12px; font: inherit; }
+.urljana-row input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.urljana-out { display: flex; flex-direction: column; gap: 10px; }
+@media (max-width: 820px) { .urljana-row { flex-wrap: wrap; } .urljana-row .side-label { width: 100%; } }
