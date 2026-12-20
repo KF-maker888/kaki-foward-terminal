@@ -78,7 +78,7 @@ Kemudian beri PAKEJ BLOGGER, siap untuk disalin:
 - HTML: satu blok kod \`\`\`html sahaja, untuk ditampal dalam paparan HTML Blogger. Guna hanya <h2>, <h3>, <p>, <ul>, <li>, <strong>, <a>, <blockquote>. Tiada <html>, <head>, <body>, <h1>, <style>, <script> atau inline style. Artikel kira-kira 800 patah perkataan, ditulis semula sepenuhnya. Akhiri dengan bahagian <h2>Soalan Lazim</h2> (3 soalan PAA) dan <h2>Sumber</h2> yang memaut ke URL sumber dengan target="_blank" rel="noopener nofollow".`,
   poster: `Buat poster berita dalam Canva menggunakan connector Canva, berdasarkan dua reka bentuk induk saya. JANGAN ubah reka bentuk induk dan JANGAN reka susun atur baru.
 1. Guna copy-design untuk membuat salinan:
-   - Induk utama, FB Page 4:5 HD 1440x1800: DAHeSGmdq3c
+   - Induk utama, FB Page 1:1 HD 1440x1440 (penuh di laptop dan telefon, tiada ruang kosong kiri/kanan): DAHeSWobJgM
    - Induk FB/IG Story 9:16 1080x1920: DAHeSCrxyfw
 2. Dalam setiap salinan, ganti teks sahaja (replace_text, tukar di tempat yang sama, jangan tambah atau buang elemen):
    - "Tajuk berita di sini, maksimum lapan perkataan sahaja" -> HEADLINE HOOK maksimum 8 perkataan yang buat orang berhenti scroll. Guna satu teknik: angka mengejut, soalan, kesan terus kepada pembaca ("Duit poket anda..."), kontras, atau "ini sebab...". Mesti tepat dengan fakta sumber: jangan clickbait palsu, jangan besar-besarkan, jangan guna "TULAR"/"MENGEJUTKAN" jika tidak benar. Beri 3 pilihan hook dahulu dalam chat, kemudian guna yang paling kuat dalam poster
