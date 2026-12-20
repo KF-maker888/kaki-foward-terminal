@@ -75,7 +75,15 @@ Kemudian beri PAKEJ BLOGGER, siap untuk disalin:
 - LABEL: 3 hingga 5 label dipisahkan koma (contoh: Kewangan, Malaysia, OPR)
 - PENERANGAN CARIAN (search description): maks 150 aksara
 - PERMALINK TERSUAI: slug pendek huruf kecil dengan sengkang, tanpa tarikh
-- HTML: satu blok kod \`\`\`html sahaja, untuk ditampal dalam paparan HTML Blogger. Guna hanya <h2>, <h3>, <p>, <ul>, <li>, <strong>, <a>, <blockquote>. Tiada <html>, <head>, <body>, <h1>, <style>, <script> atau inline style. Artikel kira-kira 800 patah perkataan, ditulis semula sepenuhnya. Akhiri dengan bahagian <h2>Soalan Lazim</h2> (3 soalan PAA) dan <h2>Sumber</h2> yang memaut ke URL sumber dengan target="_blank" rel="noopener nofollow".`,
+- HTML: satu blok kod \`\`\`html sahaja, untuk ditampal dalam paparan HTML Blogger. Guna hanya <h2>, <h3>, <p>, <ul>, <li>, <strong>, <a>, <blockquote>. Tiada <html>, <head>, <body>, <h1>, <style>, <script> atau inline style. Artikel ialah KUPASAN PROFESIONAL kira-kira 1,200 hingga 1,500 patah perkataan, ditulis semula sepenuhnya, bukan sekadar ulang poin berita. Struktur H2:
+  1. Apa yang berlaku (ringkas, fakta utama)
+  2. Latar belakang: bagaimana isu ini bermula, peristiwa atau data terdahulu yang berkaitan
+  3. Kenapa ia penting: konteks lebih besar (ekonomi, politik, industri atau serantau) dan perbandingan dengan negara atau tempoh lain jika relevan
+  4. Kesan kepada rakyat Malaysia: poket pengguna, peniaga/PKS, pelabur atau pekerja, ikut yang berkaitan
+  5. Pandangan pelbagai pihak: sudut kerajaan/pihak berkuasa, pakar, industri dan pengkritik, secara seimbang
+  6. Apa seterusnya: perkara untuk diperhatikan, tarikh atau keputusan akan datang, senario yang mungkin
+  7. Kesimpulan ringkas
+Guna carian web untuk latar belakang dan data konteks daripada sumber yang boleh dipercayai (agensi rasmi, bank pusat, portal berita utama), dan senaraikan setiap sumber tambahan dalam bahagian Sumber. Bezakan dengan jelas antara fakta yang dilaporkan dan analisis anda sendiri (contoh: "Ini bermakna...", "Secara analisis..."). Jangan reka petikan, nama pakar atau angka; jika data konteks tidak dapat disahkan, jangan masukkan. Untuk isu politik atau sensitif, kekal neutral dan bentangkan pandangan pihak yang berbeza secara adil. Akhiri dengan bahagian <h2>Soalan Lazim</h2> (3 soalan PAA) dan <h2>Sumber</h2> yang memaut ke URL sumber dengan target="_blank" rel="noopener nofollow".`,
   poster: `Buat poster berita dalam Canva menggunakan connector Canva, berdasarkan dua reka bentuk induk saya. JANGAN ubah reka bentuk induk dan JANGAN reka susun atur baru.
 1. Guna copy-design untuk membuat salinan:
    - Induk utama, FB Page 4:5 HD 1440x1800 (terbaik untuk pembaca telefon): DAHeSGmdq3c
