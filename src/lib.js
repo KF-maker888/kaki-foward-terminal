@@ -64,7 +64,10 @@ export const catColor = (c) => CAT_COLORS[c] || '#93A4B8';
 // ---------- prompt Claude (dijana hanya bila butang ditekan) ----------
 const ASKS = {
   seo: 'Tulis SEO article dalam Bahasa Melayu untuk pembaca Malaysia. Beri: 5 cadangan tajuk (maks 60 aksara), meta description (maks 155 aksara), kata kunci utama + 5 sokongan, rangka H2/H3, artikel penuh kira-kira 800 patah perkataan yang ditulis semula sepenuhnya, 3 soalan People Also Ask, dan senarai sumber untuk dipautkan.',
-  poster: 'Sediakan brief poster media sosial dalam Bahasa Melayu: tajuk besar maksimum 8 perkataan, 3 fakta ringkas (angka hanya jika ada dalam sumber), cadangan visual, teks kredit sumber, versi 1:1 dan 9:16.',
+  poster: `Reka poster berita dalam Canva menggunakan connector Canva (jika belum disambung, beritahu saya dan berikan brief sahaja).
+Gaya: terminal kewangan ala Bloomberg - latar hitam pekat, tajuk besar putih tebal, aksen oren/amber, label kecil huruf besar fon monospace (contoh "MALAYSIA · KEWANGAN · BREAKING"), garis grid nipis, angka utama besar berwarna amber, tiada foto stok. Jangan guna logo, nama atau tanda dagang Bloomberg; jenama poster ialah "KAKI FOWARD".
+Isi: tajuk maksimum 8 perkataan dalam Bahasa Melayu, 3 fakta ringkas (angka hanya jika ada dalam sumber), kredit sumber kecil di bawah, tarikh.
+Saiz: buat dua reka bentuk, 1080x1080 (feed) dan 1080x1920 (story/reels). Selepas siap, beri pautan Canva untuk saya edit.`,
   video: 'Tulis skrip video explainer 45 hingga 60 saat dalam Bahasa Melayu (kira-kira 130 patah perkataan): hook 3 saat, 6 hingga 8 babak dengan cadangan B-roll, teks atas skrin, dan CTA.'
 };
 

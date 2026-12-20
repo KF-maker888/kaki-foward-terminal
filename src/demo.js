@@ -40,7 +40,7 @@ export function demoData() {
       id: `demo${i}`, title, url, source, region, category, type: category === 'Teknologi' ? 'feature' : 'news',
       summary: 'Ringkasan contoh dari suapan RSS. Dalam app sebenar, ini datang terus dari portal.',
       published_at: iso(pub), expires_at: iso(pub + 24 * 3600000), sources_count: count, other_sources: others,
-      score, labels: label ? label.split(', ') : [], paid
+      score, labels: label ? label.split(', ') : [], paid, image: i % 3 === 2 ? '' : '/demo-thumb.jpg'
     };
   }).sort((a, b) => b.score - a.score);
   const byRegion = {}; const byCategory = {};
