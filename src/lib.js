@@ -70,8 +70,8 @@ const ASKS = {
   seo: 'Tulis SEO article dalam Bahasa Melayu untuk pembaca Malaysia. Beri: 5 cadangan tajuk (maks 60 aksara), meta description (maks 155 aksara), kata kunci utama + 5 sokongan, rangka H2/H3, artikel penuh kira-kira 800 patah perkataan yang ditulis semula sepenuhnya, 3 soalan People Also Ask, dan senarai sumber untuk dipautkan.',
   poster: `Buat poster berita dalam Canva menggunakan connector Canva, berdasarkan dua reka bentuk induk saya. JANGAN ubah reka bentuk induk dan JANGAN reka susun atur baru.
 1. Guna copy-design untuk membuat salinan:
-   - Induk 1080x1080 (feed): DAHeSP2Wuf8
-   - Induk 1080x1920 (story): DAHeSCrxyfw
+   - Induk utama, FB Page 4:5 HD 1440x1800: DAHeSGmdq3c
+   - Induk FB/IG Story 9:16 1080x1920: DAHeSCrxyfw
 2. Dalam setiap salinan, ganti teks sahaja (replace_text, tukar di tempat yang sama, jangan tambah atau buang elemen):
    - "Tajuk berita di sini, maksimum lapan perkataan sahaja" -> tajuk BM maksimum 8 perkataan
    - "BREAKING" -> BREAKING / TERKINI / ANALISIS / KADAR FAEDAH (pilih yang sesuai, maksimum 12 aksara)
@@ -82,7 +82,7 @@ const ASKS = {
    - "SUMBER: NAMA PORTAL" -> SUMBER: nama portal (huruf besar)
    - "21 DIS 2026 · 08:00 MYT" -> tarikh dan masa terbit dalam waktu Malaysia
 3. Tajuk reka bentuk: "KF Poster - <tajuk ringkas>". Semak thumbnail: tiada teks bertindih atau terkeluar. Jika tajuk terlalu panjang, pendekkan tajuk, jangan kecilkan fon.
-4. Beri saya dua pautan edit Canva. Jangan guna logo atau nama Bloomberg.`,
+4. Eksport kedua-dua salinan sebagai PNG (kualiti tertinggi) dan beri pautan muat turun serta pautan edit Canva. Jangan guna logo atau nama Bloomberg.`,
   video: 'Tulis skrip video explainer 45 hingga 60 saat dalam Bahasa Melayu (kira-kira 130 patah perkataan): hook 3 saat, 6 hingga 8 babak dengan cadangan B-roll, teks atas skrin, dan CTA.'
 };
 
