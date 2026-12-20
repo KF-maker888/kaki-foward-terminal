@@ -68,6 +68,7 @@ export const catColor = (c) => CAT_COLORS[c] || '#93A4B8';
 // ---------- prompt Claude (dijana hanya bila butang ditekan) ----------
 const ASKS = {
   seo: `Tulis SEO article dalam Bahasa Melayu untuk pembaca Malaysia, untuk diterbitkan di blog Blogger saya.
+Gaya bahasa: santai dan mesra macam berbual dengan kawan, ayat pendek, guna "anda", boleh selit perkataan harian Malaysia (contoh: "korang", "memang", "jom", "takpe") secara sederhana, tapi tetap jelas dan tepat. Elak bahasa skema/akademik dan ayat terjemahan kaku. Perenggan pembuka mesti ada hook 1 hingga 2 ayat yang terus beritahu kenapa berita ini penting untuk pembaca. Fakta, angka dan nama mesti tepat seperti dalam sumber.
 Beri dahulu (teks biasa): 5 cadangan tajuk (maks 60 aksara), kata kunci utama + 5 sokongan, dan 3 soalan People Also Ask.
 Kemudian beri PAKEJ BLOGGER, siap untuk disalin:
 - TAJUK POST: tajuk terbaik daripada 5 cadangan
@@ -80,7 +81,7 @@ Kemudian beri PAKEJ BLOGGER, siap untuk disalin:
    - Induk utama, FB Page 4:5 HD 1440x1800: DAHeSGmdq3c
    - Induk FB/IG Story 9:16 1080x1920: DAHeSCrxyfw
 2. Dalam setiap salinan, ganti teks sahaja (replace_text, tukar di tempat yang sama, jangan tambah atau buang elemen):
-   - "Tajuk berita di sini, maksimum lapan perkataan sahaja" -> tajuk BM maksimum 8 perkataan
+   - "Tajuk berita di sini, maksimum lapan perkataan sahaja" -> HEADLINE HOOK maksimum 8 perkataan yang buat orang berhenti scroll. Guna satu teknik: angka mengejut, soalan, kesan terus kepada pembaca ("Duit poket anda..."), kontras, atau "ini sebab...". Mesti tepat dengan fakta sumber: jangan clickbait palsu, jangan besar-besarkan, jangan guna "TULAR"/"MENGEJUTKAN" jika tidak benar. Beri 3 pilihan hook dahulu dalam chat, kemudian guna yang paling kuat dalam poster
    - "BREAKING" -> BREAKING / TERKINI / ANALISIS / KADAR FAEDAH (pilih yang sesuai, maksimum 12 aksara)
    - "MALAYSIA · KEWANGAN" -> WILAYAH · KATEGORI cerita ini, huruf besar
    - "00.0%" -> angka utama dari sumber (contoh 3.00%, RM1.2B, +4.5%). Jika sumber tiada angka, guna tahun atau masa kejadian; jangan reka angka
