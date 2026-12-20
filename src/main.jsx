@@ -8,3 +8,14 @@ createRoot(document.getElementById('root')).render(
     <App />
   </React.StrictMode>
 );
+
+// Versi baru app dipasang sendiri: semak kemas kini setiap 10 minit dan bila tab dibuka semula.
+import { registerSW } from 'virtual:pwa-register';
+registerSW({
+  immediate: true,
+  onRegisteredSW(_url, reg) {
+    if (!reg) return;
+    setInterval(() => reg.update(), 10 * 60 * 1000);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update(); });
+  }
+});

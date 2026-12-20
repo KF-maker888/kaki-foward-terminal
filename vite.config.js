@@ -7,6 +7,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      injectRegister: false,
       includeAssets: ['favicon.ico', 'favicon.png', 'icons/apple-touch-icon.png'],
       manifest: {
         name: 'Kaki Foward Intelligence Terminal',
@@ -25,6 +26,9 @@ export default defineConfig({
         ]
       },
       workbox: {
+        skipWaiting: true,
+        clientsClaim: true,
+        cleanupOutdatedCaches: true,
         // Hanya fail app disimpan untuk buka laju. Berita TIDAK disimpan di peranti
         // (peraturan 24 jam): data sentiasa diambil segar dari Apps Script.
         globPatterns: ['**/*.{js,css,html,png,svg,webmanifest}'],
