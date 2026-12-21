@@ -1,16 +1,15 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ago } from '../lib.js';
 
 export default function RightPanel({ data, regions, articles, now, setRegion }) {
-  const finance = useMemo(
-    () => articles.filter((a) => a.category === 'Kewangan').sort((a, b) => b.score - a.score).slice(0, 5),
-    [articles]
+  const [finScope, setFinScope] = useState('all');   // all | my
+  const [finShow, setFinShow] = useState(15);
+  const financeAll = useMemo(
+    () => articles.filter((a) => a.category === 'Kewangan' && (finScope === 'all' || a.region === 'Malaysia'))
+      .sort((a, b) => b.score - a.score || (a.published_at < b.published_at ? 1 : -1)),
+    [articles, finScope]
   );
-  const rates = useMemo(
-    () => articles.filter((a) => (a.labels || []).includes('KADAR FAEDAH'))
-      .sort((a, b) => (a.published_at < b.published_at ? 1 : -1)).slice(0, 5),
-    [articles]
-  );
+  const finance = financeAll.slice(0, finShow);
   const multi = articles.filter((a) => a.sources_count > 1).length;
 
   return (
@@ -38,23 +37,24 @@ export default function RightPanel({ data, regions, articles, now, setRegion }) 
       )}
 
       <section className="card">
-        <h2 className="card-h">FINANCE &amp; BURSA</h2>
+        <div className="card-h-row">
+          <h2 className="card-h">FINANCE &amp; BURSA <span className="muted small">{financeAll.length}</span></h2>
+          <div className="mini-tabs" role="group" aria-label="Skop kewangan">
+            <button className={finScope === 'all' ? 'active' : ''} onClick={() => { setFinScope('all'); setFinShow(15); }}>Semua</button>
+            <button className={finScope === 'my' ? 'active' : ''} onClick={() => { setFinScope('my'); setFinShow(15); }}>Malaysia</button>
+          </div>
+        </div>
         {finance.length ? finance.map((a) => (
           <a key={a.id} className="mini-row" href={a.url} target="_blank" rel="noopener noreferrer">
             <span>{a.title}{a.paid && <span className="label sm paid">BERBAYAR</span>}</span>
             <span className="mono muted small">{a.source} · {ago(a.published_at, now)}</span>
           </a>
         )) : <div className="muted small">Tiada berita kewangan.</div>}
-      </section>
-
-      <section className="card rate-card">
-        <h2 className="card-h rate-h">KADAR FAEDAH</h2>
-        {rates.length ? rates.map((a) => (
-          <a key={a.id} className="mini-row" href={a.url} target="_blank" rel="noopener noreferrer">
-            <span>{a.title}</span>
-            <span className="mono muted small">{a.source} · {ago(a.published_at, now)}</span>
-          </a>
-        )) : <div className="muted small">Tiada berita kadar faedah dalam 24 jam.</div>}
+        {financeAll.length > finShow && (
+          <button className="more-btn" onClick={() => setFinShow(finShow + 15)}>
+            Tunjuk lagi ({Math.min(15, financeAll.length - finShow)} lagi daripada {financeAll.length - finShow})
+          </button>
+        )}
       </section>
     </aside>
   );
