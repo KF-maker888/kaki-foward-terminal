@@ -24,7 +24,7 @@ export function saveSettings(s) {
 export async function fetchNews({ apiUrl, apiKey }) {
   const url = new URL(apiUrl);
   url.searchParams.set('key', apiKey);
-  url.searchParams.set('limit', '3000');
+  url.searchParams.set('limit', '5000');
   url.searchParams.set('sort', 'score');
   const resp = await fetch(url.toString(), { cache: 'no-store' });
   if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
