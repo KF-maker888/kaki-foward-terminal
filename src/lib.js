@@ -113,7 +113,9 @@ export const catColor = (c) => CAT_COLORS[c] || '#93A4B8';
 // ---------- label Cerita Pilihan ----------
 export const PICK_COLORS = {
   Kewangan: '#A78BFA', Bisnes: '#8B9CF6', Jenayah: '#EF5B6B', Teknologi: '#22D3EE', Sains: '#60A5FA',
-  'Alam Sekitar': '#4ADE80', Sukan: '#34D399', Sejarah: '#F5B83D', Geopolitik: '#F472B6', Kemanusiaan: '#FB923C'
+  'Alam Sekitar': '#4ADE80', Sukan: '#34D399', Sejarah: '#F5B83D', Geopolitik: '#F472B6', Kemanusiaan: '#FB923C',
+  Perang: '#F87171', Pertahanan: '#A3B18A', Angkasa: '#818CF8', Kesihatan: '#2DD4BF',
+  'Penerbangan & Maritim': '#7DD3FC', 'Budaya & Makanan': '#FDBA74'
 };
 export const pickColor = (l) => PICK_COLORS[l] || '#93A4B8';
 
