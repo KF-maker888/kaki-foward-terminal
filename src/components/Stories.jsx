@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import ClaudeButtons from './ClaudeButtons.jsx';
 import { ago } from '../lib.js';
 
-const STORY_KINDS = [
+export const STORY_KINDS = [
   ['combo', 'Jana SEO + Poster'], ['seo', 'SEO sahaja'], ['poster', 'Poster sahaja'],
   ['doc', 'Skrip Dokumentari'], ['video', 'Skrip video pendek']
 ];

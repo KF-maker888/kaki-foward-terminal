@@ -241,3 +241,13 @@ code { font-family: var(--mono); font-size: 12px; background: #111B28; padding: 
 .mini-tabs button.active { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--text); }
 .more-btn { width: 100%; margin-top: 8px; background: transparent; border: 1px solid var(--line2); color: var(--soft); border-radius: 8px; padding: 8px; font: inherit; font-size: 13px; cursor: pointer; }
 .more-btn:hover { border-color: var(--accent); color: var(--text); }
+
+/* Cerita Pilihan */
+.pick-row { gap: 4px; }
+.pick-meta { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.pick-meta > .mono { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pick-label { flex: none; background: transparent; border: 1px solid; border-radius: 5px; padding: 1px 7px; font: inherit; font-size: 11px; font-weight: 700; }
+.pick-label:hover { background: rgba(255, 255, 255, .06); }
+.see-all { align-self: center; }
+.pick-score { margin-left: auto; }
+.pick-facts { margin: 0; line-height: 1.5; }

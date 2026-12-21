@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { ago } from '../lib.js';
+import { ago, dayLabel, pickColor } from '../lib.js';
 
-export default function RightPanel({ data, regions, articles, now, setRegion }) {
+export default function RightPanel({ data, regions, articles, now, setRegion, picks, picksState, openPicks }) {
+  const [pickShow, setPickShow] = useState(10);
   const [finScope, setFinScope] = useState('all');   // all | my
   const [finShow, setFinShow] = useState(15);
   const financeAll = useMemo(
@@ -14,15 +15,29 @@ export default function RightPanel({ data, regions, articles, now, setRegion }) 
 
   return (
     <aside className="right">
-      <section className="card">
-        <h2 className="card-h">STATISTIK 24 JAM</h2>
-        {regions.map(([r, n]) => (
-          <button key={r} className="stat-row" onClick={() => setRegion(r)} title={`Tapis ${r}`}>
-            <span>{r}</span><span className="mono strong">{n.toLocaleString('ms-MY')}</span>
-          </button>
+      <section className="card" aria-label="Cerita Pilihan">
+        <div className="card-h-row">
+          <h2 className="card-h">CERITA PILIHAN <span className="muted small">{picks.length}</span></h2>
+          {!!picks.length && <button className="link-btn see-all" onClick={() => openPicks()}>Lihat semua</button>}
+        </div>
+        {picks.slice(0, pickShow).map((c) => (
+          <div key={c.id} className="mini-row pick-row">
+            <span className="pick-meta">
+              <button className="pick-label" style={{ color: pickColor(c.label), borderColor: `${pickColor(c.label)}66` }}
+                onClick={() => openPicks(c.label)} title={`Lihat semua cerita ${c.label}`}>{c.label}</button>
+              <span className="mono muted small">{c.source}{dayLabel(c.published_at) && ` · ${dayLabel(c.published_at)}`}</span>
+            </span>
+            <a href={c.url} target="_blank" rel="noopener noreferrer">{c.title}</a>
+          </div>
         ))}
-        <div className="stat-row total"><span>Cerita unik selepas dedup</span><span className="mono">{articles.length.toLocaleString('ms-MY')}</span></div>
-        <div className="muted small">{multi} cerita dilapor oleh lebih dari satu portal</div>
+        {!picks.length && (
+          <div className="muted small">{picksState.loading ? 'Memuatkan cerita…' : picksState.error || 'Belum ada cerita.'}</div>
+        )}
+        {picks.length > pickShow && (
+          <button className="more-btn" onClick={() => setPickShow(pickShow + 10)}>
+            Tunjuk lagi ({Math.min(10, picks.length - pickShow)} lagi daripada {picks.length - pickShow})
+          </button>
+        )}
       </section>
 
       {!!data?.trends?.length && (
@@ -55,6 +70,17 @@ export default function RightPanel({ data, regions, articles, now, setRegion }) 
             Tunjuk lagi ({Math.min(15, financeAll.length - finShow)} lagi daripada {financeAll.length - finShow})
           </button>
         )}
+      </section>
+
+      <section className="card">
+        <h2 className="card-h">STATISTIK 24 JAM</h2>
+        {regions.map(([r, n]) => (
+          <button key={r} className="stat-row" onClick={() => setRegion(r)} title={`Tapis ${r}`}>
+            <span>{r}</span><span className="mono strong">{n.toLocaleString('ms-MY')}</span>
+          </button>
+        ))}
+        <div className="stat-row total"><span>Cerita unik selepas dedup</span><span className="mono">{articles.length.toLocaleString('ms-MY')}</span></div>
+        <div className="muted small">{multi} cerita dilapor oleh lebih dari satu portal</div>
       </section>
     </aside>
   );

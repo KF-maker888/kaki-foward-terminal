@@ -66,3 +66,16 @@ export function demoTopics() {
     { id: 'antwerp', niche: 'Rompakan & Heist', title: 'Rompakan Berlian Antwerp 2003', synopsis: 'Rompakan bilik kebal yang dianggap paling selamat di dunia.', region: 'EU', ref: 'https://en.wikipedia.org/wiki/Special:Search?search=Antwerp%20diamond%20heist', hook_count: 0 }
   ];
 }
+
+export function demoPicks() {
+  const today = new Date().toISOString().slice(0, 10);
+  const row = (label, niche, score, title, angle, source, fact_status) => ({
+    id: `demo-${title}`, collected_at: today, published_at: today, label, niche, score, title, angle, source, fact_status, note: '', url: 'https://example.com/contoh'
+  });
+  return [
+    row('Kewangan', 'Skandal kewangan', 5, 'Regulator probes trading firm over missing funds (contoh)', 'Wang pelabur hilang, dan hanya seorang yang tahu ke mana.', 'Contoh Times', 'Disiasat'),
+    row('Sains', 'Sains', 4, 'Old sample rewrites what we knew about penicillin (contoh)', 'Satu sampel lama mengubah cerita penemuan besar.', 'Contoh Science', 'Kajian'),
+    row('Alam Sekitar', 'Alam sekitar', 4, 'Rare crocodiles return to the river (contoh)', 'Haiwan yang hampir pupus pulang ke sungai asalnya.', 'Contoh News', 'Disahkan'),
+    row('Sukan', 'Sukan', 3, 'Underdog stuns eighth seed (contoh)', 'Pemain bukan pilihan menewaskan pemain utama.', 'Contoh Sport', 'Disahkan')
+  ];
+}

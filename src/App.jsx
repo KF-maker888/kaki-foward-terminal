@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { fetchNews, fetchTopics, loadSettings, saveSettings } from './lib.js';
-import { demoData, demoTopics } from './demo.js';
+import { fetchNews, fetchPicks, fetchTopics, loadSettings, saveSettings } from './lib.js';
+import { demoData, demoPicks, demoTopics } from './demo.js';
 import Stories from './components/Stories.jsx';
+import Picks from './components/Picks.jsx';
 import Header from './components/Header.jsx';
 import Ticker from './components/Ticker.jsx';
 import Sidebar from './components/Sidebar.jsx';
@@ -42,9 +43,12 @@ export default function App() {
   const [showSettings, setShowSettings] = useState(false);
   const [now, setNow] = useState(Date.now());
 
-  const [view, setView] = useState('radar');       // radar | latest | viral | gap | stories
+  const [view, setView] = useState('radar');       // radar | latest | viral | gap | stories | picks
   const [topics, setTopics] = useState([]);
   const [topicsState, setTopicsState] = useState({ loading: false, error: '' });
+  const [picks, setPicks] = useState([]);
+  const [picksState, setPicksState] = useState({ loading: true, error: '' });
+  const [pickLabel, setPickLabel] = useState('');
   const [region, setRegion] = useState('');
   const [category, setCategory] = useState('');
   const [query, setQuery] = useState('');
@@ -84,6 +88,21 @@ export default function App() {
     }
   }, [settings]);
   useEffect(() => { if (view === 'stories') loadTopics(); }, [view, loadTopics, data]);
+
+  // Cerita Pilihan: dipapar di panel kanan, jadi dimuat bersama setiap muat semula berita
+  const loadPicks = useCallback(async () => {
+    if (settings.demo) { setPicks(demoPicks()); setPicksState({ loading: false, error: '' }); return; }
+    if (!settings.apiUrl || !settings.apiKey) return;
+    try {
+      setPicks(await fetchPicks(settings));
+      setPicksState({ loading: false, error: '' });
+    } catch (e) {
+      setPicksState({ loading: false, error: `Gagal ambil Cerita Pilihan: ${e.message}.` });
+    }
+  }, [settings]);
+  useEffect(() => { loadPicks(); }, [loadPicks, data]);
+  const openPicks = useCallback((label = '') => { setPickLabel(label); setView('picks'); window.scrollTo({ top: 0 }); }, []);
+
   useEffect(() => {
     const t = setInterval(load, REFRESH_MS);
     const c = setInterval(() => setNow(Date.now()), 60000);
@@ -154,12 +173,14 @@ export default function App() {
         <Sidebar
           view={view} setView={setView}
           total={articles.length} viralCount={viralCount} gapCount={gapCount}
-          categories={categories} category={category} setCategory={setCategory} myCount={myCount}
+          categories={categories} category={category} setCategory={setCategory} myCount={myCount} pickCount={picks.length} openPicks={openPicks}
           sources={data?.sources}
         />
         <main className="center">
           {view === 'stories' ? (
             <Stories topics={topics} loading={topicsState.loading} error={topicsState.error} now={now} />
+          ) : view === 'picks' ? (
+            <Picks picks={picks} loading={picksState.loading} error={picksState.error} label={pickLabel} setLabel={setPickLabel} />
           ) : (
             <>
               <UrlJana articles={articles} />
@@ -174,7 +195,8 @@ export default function App() {
             </>
           )}
         </main>
-        <RightPanel data={data} regions={regions} articles={articles} now={now} setRegion={setRegion} />
+        <RightPanel data={data} regions={regions} articles={articles} now={now} setRegion={setRegion}
+          picks={picks} picksState={picksState} openPicks={openPicks} />
       </div>
     </div>
   );

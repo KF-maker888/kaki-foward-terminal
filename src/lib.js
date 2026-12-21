@@ -48,7 +48,40 @@ export async function fetchTopics({ apiUrl, apiKey }) {
   return data.topics || [];
 }
 
+/** Cerita Pilihan: berita luar negara yang dikutip setiap hari untuk storytelling (tab CERITA). */
+export async function fetchPicks({ apiUrl, apiKey }) {
+  const url = new URL(apiUrl);
+  url.searchParams.set('key', apiKey);
+  url.searchParams.set('view', 'cerita');
+  url.searchParams.set('limit', '1');   // Code.gs lama tidak kenal view ini dan akan menghantar berita biasa
+  const resp = await fetch(url.toString(), { cache: 'no-store' });
+  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+  const data = await resp.json();
+  if (data.error) throw new Error(data.error === 'unauthorized' ? 'API_KEY salah' : data.error);
+  if (!Array.isArray(data.cerita)) throw new Error('Apps Script belum dikemas kini');
+  return sortPicks(data.cerita.filter((c) => c.title && /^https?:\/\//i.test(c.url)));
+}
+
+/** Kutipan terbaru dahulu, kemudian skor cerita. */
+export const sortPicks = (list) =>
+  [...list].sort((a, b) => (b.collected_at || '').localeCompare(a.collected_at || '') || b.score - a.score);
+
+/** Bentuk yang difahami oleh prompt storytelling (sama seperti topik Bank Cerita). */
+export const pickAsTopic = (c) => ({
+  isTopic: true, title: c.title, niche: `${c.label} · ${c.niche}`, region: 'Global', ref: c.url,
+  synopsis: `${c.angle}${c.fact_status ? ` (Status fakta setakat ini: ${c.fact_status}, menurut ${c.source}.)` : ''}`
+});
+
 // ---------- format masa ----------
+/** '2026-12-21' -> '21 Dis' (tanpa zon masa supaya hari tidak beralih). */
+export function dayLabel(ymd) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(ymd || '');
+  if (!m) return '';
+  const bulan = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
+  return `${Number(m[3])} ${bulan[Number(m[2]) - 1] || ''}`;
+}
+
+
 export function ago(iso, now = Date.now()) {
   const m = Math.max(0, Math.round((now - Date.parse(iso)) / 60000));
   if (m < 60) return `${m}m lalu`;
@@ -76,6 +109,13 @@ export const CAT_COLORS = {
   Sukan: '#34D399', Bencana: '#FB923C', Viral: '#FBBF24'
 };
 export const catColor = (c) => CAT_COLORS[c] || '#93A4B8';
+
+// ---------- label Cerita Pilihan ----------
+export const PICK_COLORS = {
+  Kewangan: '#A78BFA', Bisnes: '#8B9CF6', Jenayah: '#EF5B6B', Teknologi: '#22D3EE', Sains: '#60A5FA',
+  'Alam Sekitar': '#4ADE80', Sukan: '#34D399', Sejarah: '#F5B83D', Geopolitik: '#F472B6', Kemanusiaan: '#FB923C'
+};
+export const pickColor = (l) => PICK_COLORS[l] || '#93A4B8';
 
 // ---------- prompt Claude (dijana hanya bila butang ditekan) ----------
 const ASKS = {

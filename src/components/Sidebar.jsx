@@ -8,8 +8,9 @@ const VIEWS = [
   ['gap', '◆', 'Pengesan jurang']
 ];
 
-export default function Sidebar({ view, setView, total, viralCount, gapCount, categories, category, setCategory, sources, myCount = 0 }) {
+export default function Sidebar({ view, setView, total, viralCount, gapCount, categories, category, setCategory, sources, myCount = 0, pickCount = 0, openPicks }) {
   const counts = { radar: total, latest: total, viral: viralCount, gap: gapCount };
+  const isStoryView = view === 'stories' || view === 'picks';
   const health = sources?.total ? Math.round(((sources.active - sources.failing) / sources.total) * 100) : 0;
   return (
     <aside className="sidebar">
@@ -32,15 +33,19 @@ export default function Sidebar({ view, setView, total, viralCount, gapCount, ca
 
       <div className="side-label">KATEGORI</div>
       <nav aria-label="Kategori" className="nav cats">
-        <button className={!category ? 'active' : ''} aria-pressed={!category} onClick={() => { setCategory(''); if (view === 'stories') setView('radar'); }}>
+        <button className={!category && view !== 'picks' ? 'active' : ''} aria-pressed={!category && view !== 'picks'} onClick={() => { setCategory(''); if (isStoryView) setView('radar'); }}>
           <span><span className="cat-dot" style={{ background: '#93A4B8' }} />Semua</span><span className="count">{total}</span>
         </button>
-        <button className={category === '__MY__' ? 'active' : ''} aria-pressed={category === '__MY__'} onClick={() => { setCategory(category === '__MY__' ? '' : '__MY__'); if (view === 'stories') setView('radar'); }}
+        <button className={category === '__MY__' && view !== 'picks' ? 'active' : ''} aria-pressed={category === '__MY__' && view !== 'picks'} onClick={() => { setCategory(category === '__MY__' && !isStoryView ? '' : '__MY__'); if (isStoryView) setView('radar'); }}
           title="Berita dari portal Malaysia sahaja. Satu cerita sekali, dari portal yang menerbitkannya dahulu.">
           <span><span className="cat-dot" style={{ background: '#FA3D01' }} />Malaysia</span><span className="count">{myCount}</span>
         </button>
+        <button className={view === 'picks' ? 'active' : ''} aria-pressed={view === 'picks'} onClick={() => openPicks()}
+          title="Cerita luar negara pilihan untuk storytelling, dikutip setiap hari dan dilabel ikut bidang">
+          <span><span className="cat-dot" style={{ background: '#F5B83D' }} />Cerita Pilihan</span><span className="count">{pickCount}</span>
+        </button>
         {categories.map(([c, n]) => (
-          <button key={c} className={category === c ? 'active' : ''} aria-pressed={category === c} onClick={() => { setCategory(category === c ? '' : c); if (view === 'stories') setView('radar'); }}>
+          <button key={c} className={category === c && view !== 'picks' ? 'active' : ''} aria-pressed={category === c && view !== 'picks'} onClick={() => { setCategory(category === c && !isStoryView ? '' : c); if (isStoryView) setView('radar'); }}>
             <span><span className="cat-dot" style={{ background: catColor(c) }} />{c}</span><span className="count">{n}</span>
           </button>
         ))}
