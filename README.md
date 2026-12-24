@@ -7,6 +7,7 @@ Terminal berita 24 jam (PWA) yang membaca data dari pengumpul [`kaki-foward-coll
 - Carousel **10 berita terkini** (bertukar setiap 8 saat, jeda, sapu di telefon)
 - Panel kiri: Radar global, Berita terkini, Viral sekarang, **Pengesan jurang**, kategori, kesihatan sumber
 - Senarai berita dengan **URL penuh**, label BREAKING / TRENDING / KADAR FAEDAH / **BERBAYAR**, dan portal lain yang melapor cerita sama
+- **Bacaan Sumber**: artikel dan video terkini dari sumber dalam `bacaan.csv` (repo pengumpul), dengan URL penuh. Di bawah Bank Cerita
 - **Cerita Pilihan**: berita luar negara untuk storytelling, dilabel ikut bidang (tab `CERITA` dalam Sheet). Senarai di panel kanan, paparan penuh dari panel kiri
 - Panel kanan: Cerita Pilihan, Trending MY, Finance & Bursa, statistik ikut wilayah
 - Butang **Jana dengan Claude**: hanya berjalan bila anda tekan. Di komputer ia membuka Claude Desktop dengan prompt siap diisi; di telefon ia menyalin prompt dan membuka claude.ai

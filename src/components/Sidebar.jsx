@@ -10,7 +10,7 @@ const VIEWS = [
 
 export default function Sidebar({ view, setView, total, viralCount, gapCount, categories, category, setCategory, sources, myCount = 0, pickCount = 0, openPicks }) {
   const counts = { radar: total, latest: total, viral: viralCount, gap: gapCount };
-  const isStoryView = view === 'stories' || view === 'picks';
+  const isStoryView = view === 'stories' || view === 'reading' || view === 'picks';
   const health = sources?.total ? Math.round(((sources.active - sources.failing) / sources.total) * 100) : 0;
   return (
     <aside className="sidebar">
@@ -28,6 +28,10 @@ export default function Sidebar({ view, setView, total, viralCount, gapCount, ca
         <button className={view === 'stories' ? 'active' : ''} aria-pressed={view === 'stories'} onClick={() => setView('stories')}
           title="Topik kisah kewangan, tokoh, syarikat dan brand untuk storytelling">
           <span><span className="nav-icon" aria-hidden="true">✦</span>Bank Cerita</span>
+        </button>
+        <button className={view === 'reading' ? 'active' : ''} aria-pressed={view === 'reading'} onClick={() => setView('reading')}
+          title="Artikel dan video terkini dari sumber pilihan, dengan URL untuk dibaca">
+          <span><span className="nav-icon" aria-hidden="true">❏</span>Bacaan Sumber</span>
         </button>
       </nav>
 

@@ -62,6 +62,25 @@ export async function fetchPicks({ apiUrl, apiKey }) {
   return sortPicks(data.cerita.filter((c) => c.title && /^https?:\/\//i.test(c.url)));
 }
 
+/** Bacaan Sumber: artikel dan video dari sumber pilihan (tab BACAAN, diisi oleh pengumpul ikut bacaan.csv). */
+export async function fetchReading({ apiUrl, apiKey }) {
+  const url = new URL(apiUrl);
+  url.searchParams.set('key', apiKey);
+  url.searchParams.set('view', 'bacaan');
+  url.searchParams.set('limit', '1');   // Code.gs lama tidak kenal view ini dan akan menghantar berita biasa
+  const resp = await fetch(url.toString(), { cache: 'no-store' });
+  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+  const data = await resp.json();
+  if (data.error) throw new Error(data.error === 'unauthorized' ? 'API_KEY salah' : data.error);
+  if (!Array.isArray(data.bacaan)) throw new Error('Apps Script belum dikemas kini');
+  return data.bacaan.filter((x) => x.title && /^https?:\/\//i.test(x.url));
+}
+
+export const readingAsTopic = (x) => ({
+  isTopic: true, title: x.title, niche: `${x.type === 'video' ? 'Video' : 'Artikel'} · ${x.source}`, region: 'Global', ref: x.url,
+  synopsis: x.summary || `${x.type === 'video' ? 'Video' : 'Artikel'} dari ${x.source}. Buka rujukan untuk butiran penuh.`
+});
+
 /** Kutipan terbaru dahulu, kemudian skor cerita. */
 export const sortPicks = (list) =>
   [...list].sort((a, b) => (b.collected_at || '').localeCompare(a.collected_at || '') || b.score - a.score);

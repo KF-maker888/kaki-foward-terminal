@@ -79,3 +79,10 @@ export function demoPicks() {
     row('Sukan', 'Sukan', 3, 'Underdog stuns eighth seed (contoh)', 'Pemain bukan pilihan menewaskan pemain utama.', 'Contoh Sport', 'Disahkan')
   ];
 }
+
+export function demoReading() {
+  const now = new Date().toISOString();
+  return [['Kings and Generals', 'video'], ['Military Times', 'artikel'], ['Defense News', 'artikel']].map(([source, type]) => ({
+    id: `demo-${source}`, source, type, title: `Tajuk contoh dari ${source}`, summary: 'Ringkasan contoh.', url: 'https://example.com/contoh', published_at: now, added_at: now
+  }));
+}

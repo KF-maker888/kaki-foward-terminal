@@ -1,8 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { fetchNews, fetchPicks, fetchTopics, loadSettings, saveSettings } from './lib.js';
-import { demoData, demoPicks, demoTopics } from './demo.js';
+import { fetchNews, fetchPicks, fetchReading, fetchTopics, loadSettings, saveSettings } from './lib.js';
+import { demoData, demoPicks, demoReading, demoTopics } from './demo.js';
 import Stories from './components/Stories.jsx';
 import Picks from './components/Picks.jsx';
+import Reading from './components/Reading.jsx';
 import Header from './components/Header.jsx';
 import Ticker from './components/Ticker.jsx';
 import Sidebar from './components/Sidebar.jsx';
@@ -43,11 +44,13 @@ export default function App() {
   const [showSettings, setShowSettings] = useState(false);
   const [now, setNow] = useState(Date.now());
 
-  const [view, setView] = useState('radar');       // radar | latest | viral | gap | stories | picks
+  const [view, setView] = useState('radar');       // radar | latest | viral | gap | stories | reading | picks
   const [topics, setTopics] = useState([]);
   const [topicsState, setTopicsState] = useState({ loading: false, error: '' });
   const [picks, setPicks] = useState([]);
   const [picksState, setPicksState] = useState({ loading: true, error: '' });
+  const [reading, setReading] = useState([]);
+  const [readingState, setReadingState] = useState({ loading: false, error: '' });
   const [pickLabel, setPickLabel] = useState('');
   const [region, setRegion] = useState('');
   const [category, setCategory] = useState('');
@@ -88,6 +91,20 @@ export default function App() {
     }
   }, [settings]);
   useEffect(() => { if (view === 'stories') loadTopics(); }, [view, loadTopics, data]);
+
+  // Bacaan Sumber: sama seperti Bank Cerita, dimuat bila menu dibuka
+  const loadReading = useCallback(async () => {
+    if (settings.demo) { setReading(demoReading()); return; }
+    if (!settings.apiUrl || !settings.apiKey) return;
+    setReadingState({ loading: true, error: '' });
+    try {
+      setReading(await fetchReading(settings));
+      setReadingState({ loading: false, error: '' });
+    } catch (e) {
+      setReadingState({ loading: false, error: `Gagal ambil Bacaan Sumber: ${e.message}.` });
+    }
+  }, [settings]);
+  useEffect(() => { if (view === 'reading') loadReading(); }, [view, loadReading, data]);
 
   // Cerita Pilihan: dipapar di panel kanan, jadi dimuat bersama setiap muat semula berita
   const loadPicks = useCallback(async () => {
@@ -179,6 +196,8 @@ export default function App() {
         <main className="center">
           {view === 'stories' ? (
             <Stories topics={topics} loading={topicsState.loading} error={topicsState.error} now={now} />
+          ) : view === 'reading' ? (
+            <Reading items={reading} loading={readingState.loading} error={readingState.error} />
           ) : view === 'picks' ? (
             <Picks picks={picks} loading={picksState.loading} error={picksState.error} label={pickLabel} setLabel={setPickLabel} />
           ) : (

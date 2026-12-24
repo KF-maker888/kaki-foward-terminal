@@ -251,3 +251,14 @@ code { font-family: var(--mono); font-size: 12px; background: #111B28; padding: 
 .see-all { align-self: center; }
 .pick-score { margin-left: auto; }
 .pick-facts { margin: 0; line-height: 1.5; }
+
+/* Bacaan Sumber */
+.read-group { display: flex; flex-direction: column; gap: 10px; }
+.read-group .card-h { display: flex; align-items: center; gap: 8px; }
+.read-list { list-style: none; margin: 0; padding: 0; }
+.read-list li { display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-top: 1px solid var(--line); }
+.read-title { color: inherit; font-size: 16px; font-weight: 600; line-height: 1.35; text-decoration: none; }
+.read-title:hover { text-decoration: underline; }
+.read-url { color: var(--accent); overflow-wrap: anywhere; }
+.read-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.read-group > .cbtn { align-self: flex-start; }
