@@ -69,7 +69,7 @@ export default function Carousel({ items, now }) {
         <div className="hero-body" key={a.id}>
         <div className="tags">
           <span className="tag" style={{ color: col, borderColor: `${col}66` }}>{a.region.toUpperCase()} · {a.category.toUpperCase()}</span>
-          {(a.labels || []).map((l) => <span key={l} className={`label ${l === 'BREAKING' ? 'breaking' : l === 'KADAR FAEDAH' ? 'rate' : 'trend'}`}>{l}</span>)}
+          {(a.labels || []).map((l) => <span key={l} className={`label ${l === 'BREAKING' ? 'breaking' : l === 'HEADLINE' ? 'headline' : l === 'KADAR FAEDAH' ? 'rate' : 'trend'}`}>{l}</span>)}
           {a.paid && <span className="label paid">BERBAYAR</span>}
         </div>
         <h2 className="hero-title">

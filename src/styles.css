@@ -262,3 +262,5 @@ code { font-family: var(--mono); font-size: 12px; background: #111B28; padding: 
 .read-url { color: var(--accent); overflow-wrap: anywhere; }
 .read-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .read-group > .cbtn { align-self: flex-start; }
+
+.label.headline { background: rgba(56, 189, 248, .16); color: #7DD3FC; }

@@ -36,6 +36,9 @@ export const myVersion = (a) => {
   return { ...a, source: o.source, url: o.url, via: a.source,
     other_sources: [{ source: a.source, url: a.url }, ...(a.other_sources || []).filter((x) => x !== o)] };
 };
+/** Viral: headline utama di muka depan portal, BREAKING, TRENDING, atau dilapor 3+ portal. */
+const VIRAL_LABELS = ['HEADLINE', 'BREAKING', 'TRENDING'];
+export const isViral = (a) => (a.labels || []).some((l) => VIRAL_LABELS.includes(l)) || a.sources_count >= 3;
 export const isGap = (a) =>
   a.region !== 'Malaysia' && !isMyPortal(a.source) && !(a.other_sources || []).some((o) => isMyPortal(o.source));
 
@@ -142,7 +145,7 @@ export default function App() {
       (!paidOnly || a.paid) &&
       (!q || `${a.title} ${a.summary} ${a.source}`.toLowerCase().includes(q))
     );
-    if (view === 'viral') list = list.filter((a) => (a.labels || []).some((l) => l === 'BREAKING' || l === 'TRENDING') || a.sources_count >= 3);
+    if (view === 'viral') list = list.filter((a) => isViral(a));
     if (view === 'gap') list = list.filter(isGap);
     const byLatest = (x, y) => (x.published_at < y.published_at ? 1 : -1);
     const byScore = (x, y) => y.score - x.score || byLatest(x, y);
@@ -160,7 +163,7 @@ export default function App() {
   const gapCount = useMemo(() => articles.filter(isGap).length, [articles]);
   const myCount = useMemo(() => articles.filter((a) => myVersion(a)).length, [articles]);
   const viralCount = useMemo(
-    () => articles.filter((a) => (a.labels || []).some((l) => l === 'BREAKING' || l === 'TRENDING') || a.sources_count >= 3).length,
+    () => articles.filter((a) => isViral(a)).length,
     [articles]
   );
 

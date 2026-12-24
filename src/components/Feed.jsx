@@ -30,6 +30,9 @@ export default function Feed({ items, now, view, sort, setSort, typeTab, setType
           )}
         </div>
       </div>
+      {view === 'viral' && (
+        <p className="muted small hint">Headline utama di muka depan portal, dan cerita yang dilapor banyak portal. Disemak setiap 15 minit.</p>
+      )}
       {view === 'gap' && (
         <p className="muted small hint">Cerita luar negara yang belum dilapor mana-mana portal Malaysia. Peluang untuk jadi yang pertama.</p>
       )}
@@ -46,7 +49,7 @@ export default function Feed({ items, now, view, sort, setSort, typeTab, setType
               <div className="row-main">
                 <div className="row-title">
                   <a href={a.url} target="_blank" rel="noopener noreferrer">{a.title}</a>
-                  {(a.labels || []).map((l) => <span key={l} className={`label sm ${l === 'BREAKING' ? 'breaking' : l === 'KADAR FAEDAH' ? 'rate' : 'trend'}`}>{l}</span>)}
+                  {(a.labels || []).map((l) => <span key={l} className={`label sm ${l === 'BREAKING' ? 'breaking' : l === 'HEADLINE' ? 'headline' : l === 'KADAR FAEDAH' ? 'rate' : 'trend'}`}>{l}</span>)}
                   {a.paid && <span className="label sm paid">BERBAYAR</span>}
                 </div>
                 <a className="url mono" href={a.url} target="_blank" rel="noopener noreferrer">{a.url}</a>
