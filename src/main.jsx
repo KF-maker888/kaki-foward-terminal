@@ -15,7 +15,9 @@ registerSW({
   immediate: true,
   onRegisteredSW(_url, reg) {
     if (!reg) return;
-    setInterval(() => reg.update(), 10 * 60 * 1000);
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update(); });
+    const check = () => reg.update().catch(() => { /* tiada internet: cuba lagi nanti */ });
+    setInterval(check, 10 * 60 * 1000);
+    window.addEventListener('kf-refresh', check);          // butang Muat semula
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
   }
 });

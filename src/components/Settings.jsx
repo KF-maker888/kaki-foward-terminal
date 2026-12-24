@@ -29,6 +29,7 @@ export default function Settings({ initial, firstRun, onSave, onCancel }) {
           <button type="button" className="btn ghost" onClick={() => onSave({ apiUrl, apiKey, demo: true })}>Cuba dengan data contoh</button>
         </div>
         <p className="muted small">Gunakan <code>API_KEY</code> (baca sahaja), bukan <code>WRITE_KEY</code>.</p>
+        <p className="muted small">Versi app: {__BUILD__}</p>
       </form>
     </div>
   );

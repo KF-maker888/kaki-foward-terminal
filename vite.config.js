@@ -2,7 +2,11 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
+// Masa binaan, dipapar dalam Tetapan supaya mudah semak app mana yang masih lama
+const BUILD = new Date().toLocaleString('ms-MY', { timeZone: 'Asia/Kuala_Lumpur', dateStyle: 'medium', timeStyle: 'short' });
+
 export default defineConfig({
+  define: { __BUILD__: JSON.stringify(BUILD) },
   plugins: [
     react(),
     VitePWA({
@@ -32,8 +36,12 @@ export default defineConfig({
         // Hanya fail app disimpan untuk buka laju. Berita TIDAK disimpan di peranti
         // (peraturan 24 jam): data sentiasa diambil segar dari Apps Script.
         globPatterns: ['**/*.{js,css,html,png,svg,webmanifest}'],
-        navigateFallback: '/index.html',
+        // Halaman app sentiasa diambil dari rangkaian, jadi versi baru terus muncul bila app dibuka.
+        // Salinan pada peranti hanya dipakai bila tiada internet.
+        navigateFallback: null,
+        directoryIndex: null,
         runtimeCaching: [
+          { urlPattern: ({ request }) => request.mode === 'navigate', handler: 'NetworkOnly', options: { precacheFallback: { fallbackURL: 'index.html' } } },
           { urlPattern: ({ url }) => url.hostname.endsWith('google.com') || url.hostname.endsWith('googleusercontent.com'), handler: 'NetworkOnly' }
         ]
       }

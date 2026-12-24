@@ -190,7 +190,7 @@ export default function App() {
         query={query} setQuery={setQuery}
         region={region} setRegion={setRegion} regions={regions}
         category={category} setCategory={setCategory} categories={categories}
-        onRefresh={load} loading={loading} updatedAt={data?.updated_at}
+        onRefresh={() => { window.dispatchEvent(new Event('kf-refresh')); load(); }} loading={loading} updatedAt={data?.updated_at}
         demo={!!data?.demo} onSettings={() => setShowSettings(true)}
       />
       <Ticker articles={articles} />
