@@ -21,10 +21,13 @@ const MY_PORTAL_NAMES = new Set([
   'kosmo', 'harian metro', 'berita harian', 'sinar harian', 'astro awani', 'malaysianow', 'borneo post', 'says',
   'lowyat.net', 'technave', 'soyacincau', 'the edge malaysia', 'businesstoday malaysia', 'the malaysian reserve',
   'stadium astro', 'the star business', 'malay mail money', 'nst business', 'bernama business', 'bank negara malaysia',
-  'new straits times', 'nst', 'utusan malaysia', 'free malaysia today (fmt)'
+  'malaysian defence', 'new straits times', 'nst', 'utusan malaysia', 'free malaysia today (fmt)'
 ]);
 const isMyPortal = (name = '') => MY_PORTAL_NAMES.has(name.trim().toLowerCase());
 export const MY_CAT = '__MY__';
+// Laman khusus yang jarang terbit (disimpan 30 hari oleh pengumpul): 5 terbaru diletak di atas kategorinya
+const PINNED = { Geopolitik: 'malaysian defence' };
+const PIN_MAX = 5;
 /** Versi cerita untuk paparan Malaysia: guna penerbit Malaysia (wakil, atau portal Malaysia dalam senarai portal lain). */
 export const myVersion = (a) => {
   if (isMyPortal(a.source)) return a;
@@ -144,7 +147,10 @@ export default function App() {
     const byLatest = (x, y) => (x.published_at < y.published_at ? 1 : -1);
     const byScore = (x, y) => y.score - x.score || byLatest(x, y);
     const order = view === 'latest' ? 'latest' : view === 'radar' ? sort : 'score';
-    return [...list].sort(order === 'latest' ? byLatest : byScore);
+    list = [...list].sort(order === 'latest' ? byLatest : byScore);
+    const isPin = (a) => a.source.toLowerCase() === PINNED[category];
+    const pins = list.filter(isPin).sort(byLatest).slice(0, PIN_MAX);
+    return pins.length ? [...pins, ...list.filter((a) => !pins.includes(a))] : list;
   }, [articles, region, category, typeTab, paidOnly, query, view, sort]);
 
   const top10 = useMemo(() => pickCarousel(filtered), [filtered]);

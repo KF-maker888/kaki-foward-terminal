@@ -104,12 +104,14 @@ export function dayLabel(ymd) {
 export function ago(iso, now = Date.now()) {
   const m = Math.max(0, Math.round((now - Date.parse(iso)) / 60000));
   if (m < 60) return `${m}m lalu`;
+  if (m >= 48 * 60) return `${Math.floor(m / 1440)} hari lalu`;
   return `${Math.floor(m / 60)}j lalu`;
 }
 
 export function left(iso, now = Date.now()) {
   const m = Math.max(0, Math.round((Date.parse(iso) - now) / 60000));
   if (m < 60) return `tamat ${m}m`;
+  if (m >= 48 * 60) return `tamat ${Math.floor(m / 1440)} hari`;
   return `tamat ${Math.floor(m / 60)}j`;
 }
 
