@@ -176,9 +176,13 @@ Selepas baris itu baru mula artikel. Guna hanya <h2>, <h3>, <p>, <ul>, <li>, <st
 Guna carian web untuk latar belakang dan data konteks daripada sumber yang boleh dipercayai (agensi rasmi, bank pusat, portal berita utama), dan senaraikan setiap sumber tambahan dalam bahagian Sumber. Bezakan dengan jelas antara fakta yang dilaporkan dan analisis anda sendiri (contoh: "Ini bermakna...", "Secara analisis..."). Jangan reka petikan, nama pakar atau angka; jika data konteks tidak dapat disahkan, jangan masukkan. Untuk isu politik atau sensitif, kekal neutral dan bentangkan pandangan pihak yang berbeza secara adil. Akhiri dengan bahagian <h2>Soalan Lazim</h2> (3 soalan PAA) dan <h2>Sumber</h2> yang memaut ke URL sumber dengan target="_blank" rel="noopener nofollow".`,
   poster: `Buat poster berita dalam Canva menggunakan connector Canva, berdasarkan dua reka bentuk induk saya. JANGAN ubah reka bentuk induk dan JANGAN reka susun atur baru.
 1. Guna copy-design untuk membuat salinan:
-   - Induk utama, FB Page 4:5 HD 1440x1800 (terbaik untuk pembaca telefon): DAHeSGmdq3c
+   - Induk utama, FB/IG feed 4:5 (terbaik untuk pembaca telefon): DAHeSGmdq3c
    - Induk FB/IG Story 9:16 1080x1920: DAHeSCrxyfw
-2. Dalam setiap salinan, ganti teks sahaja (replace_text, tukar di tempat yang sama, jangan tambah atau buang elemen). JANGAN tukar fon: induk sudah guna sistem tipografi rasmi KAKI FOWARD (tajuk Barlow Condensed, angka utama Anton, fakta IBM Plex Sans, kategori/sumber/tarikh DM Sans; logo dan wordmark KAKI FOWARD kekal). Jika fon dalam salinan berbeza daripada ini, beritahu saya, jangan tukar senyap-senyap:
+2. Identiti visual KAKI FOWARD sudah ada dalam induk: JANGAN ubah fon, warna, logo KF, wordmark, garisan oren, tagline "Dunia Bergerak, Kita Bongkar" atau susun atur.
+   - Fon: tajuk Barlow Condensed, angka utama Anton, fakta IBM Plex Sans, kategori/sumber/tarikh DM Sans. Jika fon dalam salinan berbeza, beritahu saya; jangan tukar senyap-senyap.
+   - Warna: oren #FF4B16, putih #FFFFFF, arang #171717, kelabu #A5A5A5.
+   - Latar: induk ada lapisan hitam 60% di atas latar. Jika saya beri gambar berita (fail atau URL gambar yang saya ada hak guna), muat naik dan jadikan latar halaman (set_background dengan media_id) supaya lapisan gelap itu menggelapkannya. Jika tiada gambar daripada saya, kekalkan latar gelap biasa. Jangan ambil gambar dari portal berita tanpa kebenaran, dan jangan guna gambar AI yang kelihatan seperti foto sebenar kejadian.
+   Kemudian ganti teks sahaja (replace_text, tukar di tempat yang sama, jangan tambah atau buang elemen):
    - "Tajuk berita di sini, maksimum lapan perkataan sahaja" -> HEADLINE HOOK maksimum 8 perkataan, ditulis dalam HURUF BESAR, yang buat orang berhenti scroll. Guna satu teknik: angka mengejut, soalan, kesan terus kepada pembaca ("Duit poket anda..."), kontras, atau "ini sebab...". Mesti tepat dengan fakta sumber: jangan clickbait palsu, jangan besar-besarkan, jangan guna "TULAR"/"MENGEJUTKAN" jika tidak benar. Beri 3 pilihan hook dahulu dalam chat, kemudian guna yang paling kuat dalam poster
    - "BREAKING" -> BREAKING / TERKINI / ANALISIS / KADAR FAEDAH (pilih yang sesuai, maksimum 12 aksara)
    - "MALAYSIA · KEWANGAN" -> WILAYAH · KATEGORI cerita ini, huruf besar
@@ -188,7 +192,7 @@ Guna carian web untuk latar belakang dan data konteks daripada sumber yang boleh
    - "SUMBER: NAMA PORTAL" -> SUMBER: nama portal (huruf besar)
    - "21 DIS 2026 · 08:00 MYT" -> tarikh dan masa terbit dalam waktu Malaysia
 3. Tajuk reka bentuk: "KF Poster - <tajuk ringkas>". Semak thumbnail: tiada teks bertindih atau terkeluar. Jika tajuk terlalu panjang, pendekkan tajuk, jangan kecilkan fon.
-4. Eksport kedua-dua salinan sebagai PNG (kualiti tertinggi) dan beri pautan muat turun serta pautan edit Canva. Jangan guna logo atau nama Bloomberg.`,
+4. Eksport kedua-dua salinan sebagai PNG (kualiti tertinggi; versi 4:5 pada 1080 x 1350 piksel, Story pada 1080 x 1920) dan beri pautan muat turun serta pautan edit Canva. Jangan guna logo atau nama Bloomberg.`,
   video: 'Tulis skrip video explainer 45 hingga 60 saat dalam Bahasa Melayu (kira-kira 130 patah perkataan): hook 3 saat, 6 hingga 8 babak dengan cadangan B-roll, teks atas skrin, dan CTA.'
 };
 
