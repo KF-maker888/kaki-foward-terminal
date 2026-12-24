@@ -178,8 +178,8 @@ Guna carian web untuk latar belakang dan data konteks daripada sumber yang boleh
 1. Guna copy-design untuk membuat salinan:
    - Induk utama, FB Page 4:5 HD 1440x1800 (terbaik untuk pembaca telefon): DAHeSGmdq3c
    - Induk FB/IG Story 9:16 1080x1920: DAHeSCrxyfw
-2. Dalam setiap salinan, ganti teks sahaja (replace_text, tukar di tempat yang sama, jangan tambah atau buang elemen):
-   - "Tajuk berita di sini, maksimum lapan perkataan sahaja" -> HEADLINE HOOK maksimum 8 perkataan yang buat orang berhenti scroll. Guna satu teknik: angka mengejut, soalan, kesan terus kepada pembaca ("Duit poket anda..."), kontras, atau "ini sebab...". Mesti tepat dengan fakta sumber: jangan clickbait palsu, jangan besar-besarkan, jangan guna "TULAR"/"MENGEJUTKAN" jika tidak benar. Beri 3 pilihan hook dahulu dalam chat, kemudian guna yang paling kuat dalam poster
+2. Dalam setiap salinan, ganti teks sahaja (replace_text, tukar di tempat yang sama, jangan tambah atau buang elemen). JANGAN tukar fon: induk sudah guna sistem tipografi rasmi KAKI FOWARD (tajuk Barlow Condensed, angka utama Anton, fakta IBM Plex Sans, kategori/sumber/tarikh DM Sans; logo dan wordmark KAKI FOWARD kekal). Jika fon dalam salinan berbeza daripada ini, beritahu saya, jangan tukar senyap-senyap:
+   - "Tajuk berita di sini, maksimum lapan perkataan sahaja" -> HEADLINE HOOK maksimum 8 perkataan, ditulis dalam HURUF BESAR, yang buat orang berhenti scroll. Guna satu teknik: angka mengejut, soalan, kesan terus kepada pembaca ("Duit poket anda..."), kontras, atau "ini sebab...". Mesti tepat dengan fakta sumber: jangan clickbait palsu, jangan besar-besarkan, jangan guna "TULAR"/"MENGEJUTKAN" jika tidak benar. Beri 3 pilihan hook dahulu dalam chat, kemudian guna yang paling kuat dalam poster
    - "BREAKING" -> BREAKING / TERKINI / ANALISIS / KADAR FAEDAH (pilih yang sesuai, maksimum 12 aksara)
    - "MALAYSIA · KEWANGAN" -> WILAYAH · KATEGORI cerita ini, huruf besar
    - "00.0%" -> angka utama dari sumber (contoh 3.00%, RM1.2B, +4.5%). Jika sumber tiada angka, guna tahun atau masa kejadian; jangan reka angka
