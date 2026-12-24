@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import ClaudeButtons from './ClaudeButtons.jsx';
 import { STORY_KINDS } from './Stories.jsx';
-import { dayLabel, pickAsTopic, pickColor } from '../lib.js';
+import { dayLabel, left, pickAsTopic, pickColor } from '../lib.js';
 
 /** Cerita Pilihan: berita luar negara untuk storytelling, dilabel ikut bidang. Label dipilih dari sini atau dari panel kanan. */
 export default function Picks({ picks, loading, error, label, setLabel }) {
@@ -52,10 +52,12 @@ export default function Picks({ picks, loading, error, label, setLabel }) {
               <div className="story-top">
                 <span className="tag" style={{ borderColor: col, color: col }}>{c.label}</span>
                 <span className="muted small">{c.niche}</span>
-                <span className="mono small pick-score" title="Skor cerita, 1 hingga 5">{c.score}/5</span>
+                {c.score ? <span className="mono small pick-score" title="Skor cerita, 1 hingga 5">{c.score}/5</span>
+                  : <span className="mono small pick-score muted" title="Belum diberi skor">–/5</span>}
+                {c.fromButton && c.expires_at && <span className="tag btn-tag" title="Dikumpul dengan butang Kumpul; dipadam automatik selepas 24 jam">{left(c.expires_at)}</span>}
               </div>
               <h3 className="story-title"><a href={c.url} target="_blank" rel="noopener noreferrer">{c.title}</a></h3>
-              <p className="story-syn">{c.angle}</p>
+              {c.angle && <p className="story-syn">{c.angle}</p>}
               <p className="muted small pick-facts">
                 {[c.source, dayLabel(c.published_at), c.fact_status && `Status: ${c.fact_status}`, c.note].filter(Boolean).join(' · ')}
               </p>
