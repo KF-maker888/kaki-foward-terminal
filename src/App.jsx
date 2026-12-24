@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { collectPicks, fetchNews, fetchPicks, fetchTopics, loadSettings, saveSettings } from './lib.js';
+import { fetchNews, fetchPicks, fetchTopics, loadSettings, saveSettings } from './lib.js';
 import { demoData, demoPicks, demoTopics } from './demo.js';
 import Stories from './components/Stories.jsx';
 import Picks from './components/Picks.jsx';
@@ -103,32 +103,6 @@ export default function App() {
   useEffect(() => { loadPicks(); }, [loadPicks, data]);
   const openPicks = useCallback((label = '') => { setPickLabel(label); setView('picks'); window.scrollTo({ top: 0 }); }, []);
 
-  // Butang Kumpul (panel kiri): Apps Script cari berita satu label dan tambah ke tab CERITA, dipadam selepas 24 jam
-  const [collecting, setCollecting] = useState('');
-  const [collectStatus, setCollectStatus] = useState({});
-  const onCollect = useCallback(async (label) => {
-    const at = new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kuala_Lumpur' });
-    if (settings.demo) {
-      setCollectStatus((s) => ({ ...s, [label]: { error: true, text: 'Tidak tersedia dalam mod data contoh' } }));
-      return;
-    }
-    setCollecting(label);
-    try {
-      const r = await collectPicks(settings, label);
-      const bits = [`${r.added} cerita ditambah`];
-      if (r.credits) bits.push(`~${r.credits} kredit`);
-      if (r.empty?.length) bits.push(`0 hasil: ${r.empty.join(', ')}`);
-      if (r.failed?.length) bits.push(`gagal: ${r.failed.join(', ')}`);
-      setCollectStatus((s) => ({ ...s, [label]: { error: false, text: `${bits.join(' · ')} · ${at}` } }));
-      await loadPicks();
-      if (r.added) openPicks(label === 'Viral Reddit' ? '' : label);
-    } catch (e) {
-      setCollectStatus((s) => ({ ...s, [label]: { error: true, text: `Ralat: ${e.message} · ${at}` } }));
-    } finally {
-      setCollecting('');
-    }
-  }, [settings, loadPicks, openPicks]);
-
   useEffect(() => {
     const t = setInterval(load, REFRESH_MS);
     const c = setInterval(() => setNow(Date.now()), 60000);
@@ -200,7 +174,6 @@ export default function App() {
           view={view} setView={setView}
           total={articles.length} viralCount={viralCount} gapCount={gapCount}
           categories={categories} category={category} setCategory={setCategory} myCount={myCount} pickCount={picks.length} openPicks={openPicks}
-          onCollect={onCollect} collecting={collecting} collectStatus={collectStatus}
           sources={data?.sources}
         />
         <main className="center">

@@ -59,40 +59,7 @@ export async function fetchPicks({ apiUrl, apiKey }) {
   const data = await resp.json();
   if (data.error) throw new Error(data.error === 'unauthorized' ? 'API_KEY salah' : data.error);
   if (!Array.isArray(data.cerita)) throw new Error('Apps Script belum dikemas kini');
-  const now = Date.now();
-  return sortPicks(data.cerita.filter((c) => c.title && /^https?:\/\//i.test(c.url)).map(withButtonTag)
-    .filter((c) => !c.expires_at || Date.parse(c.expires_at) > now));   // lapisan ketiga peraturan 24 jam butang
-}
-
-/** Cerita dari butang Kumpul ditanda "[KF-BTN masa]" dalam note: tukar kepada expires_at dan buang tanda dari paparan. */
-const BTN_TAG = /\[KF-BTN ([^\]]+)\]\s*/;
-function withButtonTag(c) {
-  const m = BTN_TAG.exec(c.note || '');
-  if (!m) return c;
-  const t = Date.parse(m[1]);
-  return { ...c, fromButton: true, expires_at: isNaN(t) ? '' : new Date(t + 24 * 3600e3).toISOString(),
-    note: (c.note || '').replace(BTN_TAG, '').replace(/^Butang terminal, dipadam auto selepas 24 jam;\s*/, '') };
-}
-
-/** Label butang Kumpul di panel kiri (sama dengan KUMPUL_KW dalam Code.gs). */
-export const COLLECT_LABELS = [
-  'Kewangan', 'Bisnes', 'Jenayah', 'Teknologi', 'Sains', 'Alam Sekitar', 'Sukan', 'Sejarah', 'Geopolitik',
-  'Kemanusiaan', 'Perang', 'Pertahanan', 'Angkasa', 'Kesihatan', 'Penerbangan & Maritim', 'Budaya & Makanan', 'Viral Reddit'
-];
-
-/** Butang Kumpul: Apps Script cari berita untuk satu label dan tambah ke tab CERITA (dipadam selepas 24 jam). */
-export async function collectPicks({ apiUrl, apiKey }, label) {
-  const url = new URL(apiUrl);
-  url.searchParams.set('key', apiKey);
-  url.searchParams.set('action', 'kumpul');
-  url.searchParams.set('label', label);
-  const resp = await fetch(url.toString(), { cache: 'no-store' });
-  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-  const data = await resp.json();
-  if (data.error === 'unauthorized') throw new Error('API_KEY salah');
-  if (data.ok === undefined) throw new Error('Apps Script belum dikemas kini');
-  if (!data.ok) throw new Error(data.error || 'gagal');
-  return data;
+  return sortPicks(data.cerita.filter((c) => c.title && /^https?:\/\//i.test(c.url)));
 }
 
 /** Kutipan terbaru dahulu, kemudian skor cerita. */

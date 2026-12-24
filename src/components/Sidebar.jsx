@@ -1,5 +1,5 @@
 import React from 'react';
-import { catColor, pickColor, COLLECT_LABELS } from '../lib.js';
+import { catColor } from '../lib.js';
 
 const VIEWS = [
   ['radar', '◎', 'Radar berita global'],
@@ -8,7 +8,7 @@ const VIEWS = [
   ['gap', '◆', 'Pengesan jurang']
 ];
 
-export default function Sidebar({ view, setView, total, viralCount, gapCount, categories, category, setCategory, sources, myCount = 0, pickCount = 0, openPicks, onCollect, collecting = '', collectStatus = {} }) {
+export default function Sidebar({ view, setView, total, viralCount, gapCount, categories, category, setCategory, sources, myCount = 0, pickCount = 0, openPicks }) {
   const counts = { radar: total, latest: total, viral: viralCount, gap: gapCount };
   const isStoryView = view === 'stories' || view === 'picks';
   const health = sources?.total ? Math.round(((sources.active - sources.failing) / sources.total) * 100) : 0;
@@ -49,24 +49,6 @@ export default function Sidebar({ view, setView, total, viralCount, gapCount, ca
             <span><span className="cat-dot" style={{ background: catColor(c) }} />{c}</span><span className="count">{n}</span>
           </button>
         ))}
-      </nav>
-
-      <div className="side-label">KUMPUL CERITA</div>
-      <nav aria-label="Kumpul cerita" className="nav collect">
-        {COLLECT_LABELS.map((l) => {
-          const st = collectStatus[l];
-          const busy = collecting === l;
-          return (
-            <div key={l} className="collect-item">
-              <button disabled={!!collecting} aria-busy={busy} onClick={() => onCollect(l)}
-                title={l === 'Viral Reddit' ? 'Tarik siaran popular hari ini dari Reddit ke Cerita Pilihan' : `Cari berita ${l} dan tambah ke Cerita Pilihan (dipadam selepas 24 jam)`}>
-                <span><span className="cat-dot" style={{ background: l === 'Viral Reddit' ? '#FF5700' : pickColor(l) }} />{l}</span>
-                <span className={`collect-go${busy ? ' busy' : ''}`}>{busy ? 'Mengumpul…' : 'Kumpul'}</span>
-              </button>
-              {st && <div className={`collect-st${st.error ? ' bad' : ''}`} aria-live="polite">{st.text}</div>}
-            </div>
-          );
-        })}
       </nav>
 
       {sources && (

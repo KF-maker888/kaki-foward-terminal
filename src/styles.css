@@ -76,14 +76,6 @@ code { font-family: var(--mono); font-size: 12px; background: #111B28; padding: 
 .cat-dot { width: 8px; height: 8px; border-radius: 2px; flex: none; }
 .side-label { font-family: var(--mono); font-size: 11px; letter-spacing: 2px; color: var(--muted); padding: 0 12px; }
 .side-label.flush { padding: 0; }
-.collect-item { display: flex; flex-direction: column; }
-.nav.collect button:disabled { cursor: wait; opacity: .65; }
-.collect-go { font-family: var(--mono); font-size: 11px; color: var(--accent); border: 1px solid var(--line2); border-radius: 6px; padding: 3px 8px; }
-.nav.collect button:hover:not(:disabled) .collect-go { border-color: var(--accent); }
-.collect-go.busy { color: var(--warn); border-color: var(--warn); }
-.collect-st { font-size: 11px; color: var(--muted); padding: 0 12px 6px 30px; line-height: 1.4; overflow-wrap: anywhere; }
-.collect-st.bad { color: var(--bad); }
-.btn-tag { border-color: var(--warn); color: var(--warn); }
 .health .big { font-size: 22px; font-weight: 800; margin-top: 6px; }
 .bar { height: 6px; background: var(--line); border-radius: 999px; margin: 8px 0; overflow: hidden; }
 .bar > div { height: 100%; background: var(--good); }
