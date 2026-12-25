@@ -4,6 +4,8 @@ import { demoData, demoPicks, demoReading, demoTopics } from './demo.js';
 import Stories from './components/Stories.jsx';
 import Picks from './components/Picks.jsx';
 import Reading from './components/Reading.jsx';
+import Kewangan from './components/Kewangan.jsx';
+import { KW_ITEMS, picksForKw } from './kewangan.js';
 import Header from './components/Header.jsx';
 import Ticker from './components/Ticker.jsx';
 import Sidebar from './components/Sidebar.jsx';
@@ -50,7 +52,7 @@ export default function App() {
   const [showSettings, setShowSettings] = useState(false);
   const [now, setNow] = useState(Date.now());
 
-  const [view, setView] = useState('radar');       // radar | latest | viral | gap | stories | reading | picks
+  const [view, setView] = useState('radar');       // radar | latest | viral | gap | stories | reading | picks | kewangan
   const [topics, setTopics] = useState([]);
   const [topicsState, setTopicsState] = useState({ loading: false, error: '' });
   const [picks, setPicks] = useState([]);
@@ -200,6 +202,7 @@ export default function App() {
           view={view} setView={setView}
           total={articles.length} viralCount={viralCount} gapCount={gapCount}
           categories={categories} category={category} setCategory={setCategory} myCount={myCount} pickCount={picks.length} openPicks={openPicks}
+          kwCount={KW_ITEMS.length + picksForKw(picks).length}
           sources={data?.sources}
         />
         <main className="center">
@@ -209,6 +212,8 @@ export default function App() {
             <Reading items={reading} loading={readingState.loading} error={readingState.error} />
           ) : view === 'picks' ? (
             <Picks picks={picks} loading={picksState.loading} error={picksState.error} label={pickLabel} setLabel={setPickLabel} />
+          ) : view === 'kewangan' ? (
+            <Kewangan picks={picks} />
           ) : (
             <>
               <UrlJana articles={articles} />
