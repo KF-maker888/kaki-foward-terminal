@@ -16,13 +16,17 @@ export default function Internet({ items, loading, error, now }) {
   const [group, setGroup] = useState('');
   const [platform, setPlatform] = useState('');
   const [multi, setMulti] = useState(false);
+  const [inNews, setInNews] = useState(false);
   const [sort, setSort] = useState('hot');
   const [q, setQ] = useState('');
   const [open, setOpen] = useState('');
   const [limit, setLimit] = useState(PAGE);
   const [allTopics, setAllTopics] = useState('');
 
-  const stories = useMemo(() => items.filter((x) => x.type === 'cerita'), [items]);
+  // Cerita yang sudah ada dalam berita biasa terminal disorok supaya tidak berulang; butang di bawah memaparkannya
+  const all = useMemo(() => items.filter((x) => x.type === 'cerita'), [items]);
+  const stories = useMemo(() => all.filter((x) => !!x.news_url === inNews), [all, inNews]);
+  const newsCount = all.filter((x) => x.news_url).length;
   const topics = useMemo(() => {
     const m = new Map();
     items.filter((x) => x.type === 'topik').forEach((x) => { if (!m.has(x.source)) m.set(x.source, []); m.get(x.source).push(x); });
@@ -60,6 +64,10 @@ export default function Internet({ items, loading, error, now }) {
           ))}
           <button className={multi ? 'chip active hot' : 'chip'} aria-pressed={multi} onClick={() => setMulti(!multi)}>
             🔥 2+ sumber <span className="muted">{multiCount}</span>
+          </button>
+          <button className={inNews ? 'chip active' : 'chip'} aria-pressed={inNews} onClick={() => setInNews(!inNews)}
+            title="Cerita yang portal berita dalam terminal ini sudah laporkan. Disorok dari senarai utama supaya tidak berulang.">
+            Dah ada dalam berita <span className="muted">{newsCount}</span>
           </button>
           <button className="chip" onClick={() => setSort(sort === 'hot' ? 'new' : 'hot')} aria-label="Tukar susunan">
             Susun: {sort === 'hot' ? 'paling panas' : 'terkini'}
