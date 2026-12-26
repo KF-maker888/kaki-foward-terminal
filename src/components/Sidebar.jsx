@@ -8,10 +8,10 @@ const VIEWS = [
   ['gap', '◆', 'Pengesan jurang']
 ];
 
-export default function Sidebar({ view, setView, total, viralCount, gapCount, categories, category, setCategory, sources, myCount = 0, pickCount = 0, openPicks, kwCount = 0 }) {
+export default function Sidebar({ view, setView, total, viralCount, gapCount, categories, category, setCategory, sources, myCount = 0, pickCount = 0, catCount = 0, openPicks, kwCount = 0 }) {
   const counts = { radar: total, latest: total, viral: viralCount, gap: gapCount };
-  const isStoryView = view === 'stories' || view === 'reading' || view === 'picks' || view === 'kewangan' || view === 'internet';
-  const isMenuView = view === 'internet' || view === 'picks' || view === 'kewangan'; // menu tersendiri di bawah KATEGORI
+  const isStoryView = view === 'stories' || view === 'reading' || view === 'picks' || view === 'kewangan' || view === 'internet' || view === 'kucing';
+  const isMenuView = view === 'internet' || view === 'kucing' || view === 'picks' || view === 'kewangan'; // menu tersendiri di bawah KATEGORI
   const health = sources?.total ? Math.round(((sources.active - sources.failing) / sources.total) * 100) : 0;
   return (
     <aside className="sidebar">
@@ -52,6 +52,10 @@ export default function Sidebar({ view, setView, total, viralCount, gapCount, ca
         <button className={view === 'picks' ? 'active' : ''} aria-pressed={view === 'picks'} onClick={() => openPicks()}
           title="Cerita luar negara pilihan untuk storytelling, dikutip setiap hari dan dilabel ikut bidang">
           <span><span className="cat-dot" style={{ background: '#F5B83D' }} />Cerita Pilihan</span><span className="count">{pickCount}</span>
+        </button>
+        <button className={view === 'kucing' ? 'active' : ''} aria-pressed={view === 'kucing'} onClick={() => setView('kucing')}
+          title="Berita 24 jam, artikel dan video 7 hari tentang dunia kucing">
+          <span><span className="cat-dot" style={{ background: '#FB923C' }} />Dunia Kucing</span><span className="count">{catCount}</span>
         </button>
         <button className={view === 'kewangan' ? 'active' : ''} aria-pressed={view === 'kewangan'} onClick={() => setView('kewangan')}
           title="Artikel, berita, sejarah dan dokumen rasmi tentang skandal kewangan, scam bank, krisis ekonomi dan perniagaan">

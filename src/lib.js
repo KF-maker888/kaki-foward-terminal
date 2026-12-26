@@ -91,6 +91,21 @@ export async function fetchViral({ apiUrl, apiKey }) {
   return data.viral.filter((x) => x.title && /^https?:\/\//i.test(x.url) && (x.type === 'topik' || Date.parse(x.published_at) > oldest));
 }
 
+/** Dunia Kucing: berita 24 jam, artikel dan URL video 7 hari (tab KUCING, diisi oleh pengumpul ikut kucing.csv). */
+export async function fetchCats({ apiUrl, apiKey }) {
+  const url = new URL(apiUrl);
+  url.searchParams.set('key', apiKey);
+  url.searchParams.set('view', 'kucing');
+  url.searchParams.set('limit', '1');   // Code.gs lama tidak kenal view ini dan akan menghantar berita biasa
+  const resp = await fetch(url.toString(), { cache: 'no-store' });
+  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+  const data = await resp.json();
+  if (data.error) throw new Error(data.error === 'unauthorized' ? 'API_KEY salah' : data.error);
+  if (!Array.isArray(data.kucing)) throw new Error('Apps Script belum dikemas kini');
+  const now = Date.now();
+  return data.kucing.filter((x) => x.title && /^https?:\/\//i.test(x.url) && now - Date.parse(x.published_at) <= (x.type === 'berita' ? 1 : 7) * 24 * 3600e3);
+}
+
 /** Cerita viral dalam bentuk berita untuk butang Jana, dengan arahan sahkan dahulu. */
 export const viralAsArticle = (x) => ({
   ...x, viral: true,

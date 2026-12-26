@@ -102,3 +102,12 @@ export function demoViral() {
     row(5, { type: 'topik', platform: 'Wikipedia', source: 'Wikipedia BM', title: 'Topik contoh', engagement_label: '1,709 bacaan semalam' })
   ];
 }
+
+export function demoCats() {
+  const at = (h) => new Date(Date.now() - h * 3600e3).toISOString();
+  return [
+    { id: 'demo-k1', type: 'berita', source: 'Contoh News', title: 'Bomba selamatkan kucing di atas bumbung (contoh)', summary: 'Ringkasan contoh.', url: 'https://example.com/contoh/k1', published_at: at(2), sources_count: 2, other_sources: [{ source: 'Contoh Times', url: 'https://example.com/contoh/k1b' }] },
+    { id: 'demo-k2', type: 'artikel', source: 'Contoh Cats', title: 'Kenapa kucing suka kotak (contoh)', summary: '', url: 'https://example.com/contoh/k2', published_at: at(50), sources_count: 1, other_sources: [] },
+    { id: 'demo-k3', type: 'video', source: 'Contoh Channel', title: 'Anak kucing jumpa salji (contoh)', summary: '', url: 'https://www.youtube.com/watch?v=contoh', published_at: at(70), sources_count: 1, other_sources: [] }
+  ];
+}

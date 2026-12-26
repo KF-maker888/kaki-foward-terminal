@@ -1,10 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { fetchNews, fetchPicks, fetchReading, fetchTopics, fetchViral, loadSettings, saveSettings } from './lib.js';
-import { demoData, demoPicks, demoReading, demoTopics, demoViral } from './demo.js';
+import { fetchCats, fetchNews, fetchPicks, fetchReading, fetchTopics, fetchViral, loadSettings, saveSettings } from './lib.js';
+import { demoCats, demoData, demoPicks, demoReading, demoTopics, demoViral } from './demo.js';
 import Stories from './components/Stories.jsx';
 import Picks from './components/Picks.jsx';
 import Reading from './components/Reading.jsx';
 import Internet from './components/Internet.jsx';
+import Kucing from './components/Kucing.jsx';
 import Kewangan from './components/Kewangan.jsx';
 import { KW_ITEMS, picksForKw } from './kewangan.js';
 import Header from './components/Header.jsx';
@@ -53,7 +54,7 @@ export default function App() {
   const [showSettings, setShowSettings] = useState(false);
   const [now, setNow] = useState(Date.now());
 
-  const [view, setView] = useState('radar');       // radar | latest | viral | gap | stories | reading | picks | kewangan | internet
+  const [view, setView] = useState('radar');       // radar | latest | viral | gap | stories | reading | picks | kewangan | internet | kucing
   const [topics, setTopics] = useState([]);
   const [topicsState, setTopicsState] = useState({ loading: false, error: '' });
   const [picks, setPicks] = useState([]);
@@ -62,6 +63,8 @@ export default function App() {
   const [readingState, setReadingState] = useState({ loading: false, error: '' });
   const [viral, setViral] = useState([]);
   const [viralState, setViralState] = useState({ loading: false, error: '' });
+  const [cats, setCats] = useState([]);
+  const [catsState, setCatsState] = useState({ loading: false, error: '' });
   const [pickLabel, setPickLabel] = useState('');
   const [region, setRegion] = useState('');
   const [category, setCategory] = useState('');
@@ -130,6 +133,20 @@ export default function App() {
     }
   }, [settings]);
   useEffect(() => { if (view === 'internet') loadViral(); }, [view, loadViral, data]);
+
+  // Dunia Kucing: dimuat bersama setiap muat semula berita kerana bilangannya dipapar di panel kiri
+  const loadCats = useCallback(async () => {
+    if (settings.demo) { setCats(demoCats()); return; }
+    if (!settings.apiUrl || !settings.apiKey) return;
+    setCatsState({ loading: true, error: '' });
+    try {
+      setCats(await fetchCats(settings));
+      setCatsState({ loading: false, error: '' });
+    } catch (e) {
+      setCatsState({ loading: false, error: `Gagal ambil Dunia Kucing: ${e.message}.` });
+    }
+  }, [settings]);
+  useEffect(() => { loadCats(); }, [loadCats, data]);
 
   // Cerita Pilihan: dipapar di panel kanan, jadi dimuat bersama setiap muat semula berita
   const loadPicks = useCallback(async () => {
@@ -218,7 +235,7 @@ export default function App() {
         <Sidebar
           view={view} setView={setView}
           total={articles.length} viralCount={viralCount} gapCount={gapCount}
-          categories={categories} category={category} setCategory={setCategory} myCount={myCount} pickCount={picks.length} openPicks={openPicks}
+          categories={categories} category={category} setCategory={setCategory} myCount={myCount} pickCount={picks.length} catCount={cats.length} openPicks={openPicks}
           kwCount={KW_ITEMS.length + picksForKw(picks).length}
           sources={data?.sources}
         />
@@ -229,6 +246,8 @@ export default function App() {
             <Reading items={reading} loading={readingState.loading} error={readingState.error} />
           ) : view === 'internet' ? (
             <Internet items={viral} loading={viralState.loading} error={viralState.error} now={now} />
+          ) : view === 'kucing' ? (
+            <Kucing items={cats} loading={catsState.loading} error={catsState.error} now={now} />
           ) : view === 'picks' ? (
             <Picks picks={picks} loading={picksState.loading} error={picksState.error} label={pickLabel} setLabel={setPickLabel} />
           ) : view === 'kewangan' ? (
