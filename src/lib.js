@@ -76,6 +76,27 @@ export async function fetchReading({ apiUrl, apiKey }) {
   return data.bacaan.filter((x) => x.title && /^https?:\/\//i.test(x.url));
 }
 
+/** Viral Internet: cerita dan topik dari media sosial dan portal viral (tab VIRAL, diisi oleh pengumpul ikut viral.csv). */
+export async function fetchViral({ apiUrl, apiKey }) {
+  const url = new URL(apiUrl);
+  url.searchParams.set('key', apiKey);
+  url.searchParams.set('view', 'viral');
+  url.searchParams.set('limit', '1');   // Code.gs lama tidak kenal view ini dan akan menghantar berita biasa
+  const resp = await fetch(url.toString(), { cache: 'no-store' });
+  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+  const data = await resp.json();
+  if (data.error) throw new Error(data.error === 'unauthorized' ? 'API_KEY salah' : data.error);
+  if (!Array.isArray(data.viral)) throw new Error('Apps Script belum dikemas kini');
+  const oldest = Date.now() - 24 * 3600e3;
+  return data.viral.filter((x) => x.title && /^https?:\/\//i.test(x.url) && (x.type === 'topik' || Date.parse(x.published_at) > oldest));
+}
+
+/** Cerita viral dalam bentuk berita untuk butang Jana, dengan arahan sahkan dahulu. */
+export const viralAsArticle = (x) => ({
+  ...x, viral: true,
+  other_sources: [...(x.news_url ? [{ source: x.news_source, url: x.news_url }] : []), ...x.other_sources]
+});
+
 export const readingAsTopic = (x) => ({
   isTopic: true, title: x.title, niche: `${x.type === 'video' ? 'Video' : 'Artikel'} · ${x.source}`, region: 'Global', ref: x.url,
   synopsis: x.summary || `${x.type === 'video' ? 'Video' : 'Artikel'} dari ${x.source}. Buka rujukan untuk butiran penuh.`
@@ -282,7 +303,7 @@ Tajuk: ${a.title}
 Ringkasan: ${a.summary || '-'}
 Sumber utama: ${a.source} - ${a.url}${others ? `\nSumber lain:\n${others}` : ''}
 Dilaporkan oleh ${a.sources_count || 1} portal. Masa terbit: ${a.published_at}
-`}
+${a.viral ? `CERITA VIRAL, BELUM DISAHKAN: sebelum menulis, cari sekurang-kurangnya satu laporan media arus perdana atau kenyataan rasmi. Jika tiada, berhenti selepas Langkah 0 dan beritahu saya. Tulis dakwaan sebagai "didakwa", dan jangan dedahkan nama, wajah atau maklumat peribadi orang awam yang terlibat.\n` : ''}`}
 Peraturan: buka dan semak fakta pada URL sumber, jangan salin ayat dari sumber, jangan reka angka atau petikan. Tambah sudut "apa kesannya kepada rakyat Malaysia" jika berkaitan.`;
 }
 

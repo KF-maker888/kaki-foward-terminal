@@ -10,8 +10,8 @@ const VIEWS = [
 
 export default function Sidebar({ view, setView, total, viralCount, gapCount, categories, category, setCategory, sources, myCount = 0, pickCount = 0, openPicks, kwCount = 0 }) {
   const counts = { radar: total, latest: total, viral: viralCount, gap: gapCount };
-  const isStoryView = view === 'stories' || view === 'reading' || view === 'picks' || view === 'kewangan';
-  const isMenuView = view === 'picks' || view === 'kewangan'; // menu tersendiri di bawah KATEGORI
+  const isStoryView = view === 'stories' || view === 'reading' || view === 'picks' || view === 'kewangan' || view === 'internet';
+  const isMenuView = view === 'internet' || view === 'picks' || view === 'kewangan'; // menu tersendiri di bawah KATEGORI
   const health = sources?.total ? Math.round(((sources.active - sources.failing) / sources.total) * 100) : 0;
   return (
     <aside className="sidebar">
@@ -22,6 +22,10 @@ export default function Sidebar({ view, setView, total, viralCount, gapCount, ca
             <span className={`count ${key === 'viral' ? 'warn' : key === 'gap' ? 'good' : ''}`}>{counts[key]}</span>
           </button>
         ))}
+        <button className={view === 'internet' ? 'active' : ''} aria-pressed={view === 'internet'} onClick={() => setView('internet')}
+          title="Cerita viral dari media sosial dan portal viral di luar senarai portal berita">
+          <span><span className="nav-icon" aria-hidden="true">✺</span>Viral Internet</span>
+        </button>
       </nav>
 
       <div className="side-label">STORYTELLING</div>

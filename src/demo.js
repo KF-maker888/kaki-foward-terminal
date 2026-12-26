@@ -86,3 +86,19 @@ export function demoReading() {
     id: `demo-${source}`, source, type, title: `Tajuk contoh dari ${source}`, summary: 'Ringkasan contoh.', url: 'https://example.com/contoh', published_at: now, added_at: now
   }));
 }
+
+export function demoViral() {
+  const at = (h) => new Date(Date.now() - h * 3600e3).toISOString();
+  const row = (id, x) => ({
+    id: `demo-v${id}`, type: 'cerita', platform: 'Portal viral', group: 'Malaysia', summary: '', url: `https://example.com/contoh/${id}`, published_at: at(id),
+    engagement_label: '', sources_count: 1, other_sources: [], news_source: '', news_url: '', score: 80 - id * 10, ...x
+  });
+  return [
+    row(1, { source: 'mStar', title: 'Peniaga beri makan percuma selepas hujan lebat (contoh)', sources_count: 3, news_source: 'Sinar Harian', news_url: 'https://example.com/contoh/sh',
+      other_sources: [{ source: 'Oh Bulan', url: 'https://example.com/contoh/ob' }, { source: 'Gempak', url: 'https://example.com/contoh/gp' }] }),
+    row(2, { source: 'Siakap Keli', title: 'Kucing jaga kaunter kedai runcit jadi perhatian (contoh)', summary: 'Ringkasan contoh.' }),
+    row(3, { source: 'Insider Paper', platform: 'Telegram', group: 'Global', title: 'City shuts bridge after rare whale sighting (contoh)', engagement_label: '18.7K tontonan' }),
+    row(4, { type: 'topik', platform: 'X', source: 'Trending X Malaysia', title: '#ContohTrending', engagement_label: '41.7K post' }),
+    row(5, { type: 'topik', platform: 'Wikipedia', source: 'Wikipedia BM', title: 'Topik contoh', engagement_label: '1,709 bacaan semalam' })
+  ];
+}

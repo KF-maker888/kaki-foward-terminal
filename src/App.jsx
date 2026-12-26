@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { fetchNews, fetchPicks, fetchReading, fetchTopics, loadSettings, saveSettings } from './lib.js';
-import { demoData, demoPicks, demoReading, demoTopics } from './demo.js';
+import { fetchNews, fetchPicks, fetchReading, fetchTopics, fetchViral, loadSettings, saveSettings } from './lib.js';
+import { demoData, demoPicks, demoReading, demoTopics, demoViral } from './demo.js';
 import Stories from './components/Stories.jsx';
 import Picks from './components/Picks.jsx';
 import Reading from './components/Reading.jsx';
+import Internet from './components/Internet.jsx';
 import Kewangan from './components/Kewangan.jsx';
 import { KW_ITEMS, picksForKw } from './kewangan.js';
 import Header from './components/Header.jsx';
@@ -52,13 +53,15 @@ export default function App() {
   const [showSettings, setShowSettings] = useState(false);
   const [now, setNow] = useState(Date.now());
 
-  const [view, setView] = useState('radar');       // radar | latest | viral | gap | stories | reading | picks | kewangan
+  const [view, setView] = useState('radar');       // radar | latest | viral | gap | stories | reading | picks | kewangan | internet
   const [topics, setTopics] = useState([]);
   const [topicsState, setTopicsState] = useState({ loading: false, error: '' });
   const [picks, setPicks] = useState([]);
   const [picksState, setPicksState] = useState({ loading: true, error: '' });
   const [reading, setReading] = useState([]);
   const [readingState, setReadingState] = useState({ loading: false, error: '' });
+  const [viral, setViral] = useState([]);
+  const [viralState, setViralState] = useState({ loading: false, error: '' });
   const [pickLabel, setPickLabel] = useState('');
   const [region, setRegion] = useState('');
   const [category, setCategory] = useState('');
@@ -113,6 +116,20 @@ export default function App() {
     }
   }, [settings]);
   useEffect(() => { if (view === 'reading') loadReading(); }, [view, loadReading, data]);
+
+  // Viral Internet: dimuat bila menu dibuka, dan bersama setiap muat semula berita selagi menu terbuka
+  const loadViral = useCallback(async () => {
+    if (settings.demo) { setViral(demoViral()); return; }
+    if (!settings.apiUrl || !settings.apiKey) return;
+    setViralState({ loading: true, error: '' });
+    try {
+      setViral(await fetchViral(settings));
+      setViralState({ loading: false, error: '' });
+    } catch (e) {
+      setViralState({ loading: false, error: `Gagal ambil Viral Internet: ${e.message}.` });
+    }
+  }, [settings]);
+  useEffect(() => { if (view === 'internet') loadViral(); }, [view, loadViral, data]);
 
   // Cerita Pilihan: dipapar di panel kanan, jadi dimuat bersama setiap muat semula berita
   const loadPicks = useCallback(async () => {
@@ -210,6 +227,8 @@ export default function App() {
             <Stories topics={topics} loading={topicsState.loading} error={topicsState.error} now={now} />
           ) : view === 'reading' ? (
             <Reading items={reading} loading={readingState.loading} error={readingState.error} />
+          ) : view === 'internet' ? (
+            <Internet items={viral} loading={viralState.loading} error={viralState.error} now={now} />
           ) : view === 'picks' ? (
             <Picks picks={picks} loading={picksState.loading} error={picksState.error} label={pickLabel} setLabel={setPickLabel} />
           ) : view === 'kewangan' ? (

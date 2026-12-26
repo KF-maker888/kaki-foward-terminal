@@ -264,3 +264,16 @@ code { font-family: var(--mono); font-size: 12px; background: #111B28; padding: 
 .read-group > .cbtn { align-self: flex-start; }
 
 .label.headline { background: rgba(56, 189, 248, .16); color: #7DD3FC; }
+
+/* Viral Internet */
+.topic-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; align-items: start; }
+.topic-row .card-h { display: flex; align-items: center; gap: 8px; }
+.topic-list { margin: 0 0 8px; padding-left: 24px; }
+.topic-list li { padding: 4px 0; line-height: 1.4; overflow-wrap: anywhere; }
+.topic-list a { color: inherit; font-weight: 600; text-decoration: none; margin-right: 8px; }
+.topic-list a:hover { text-decoration: underline; }
+.story .verify { margin: 0; color: #F5B83D; }
+.story .verify.ok { color: #22C3A6; }
+.story .verify a { color: inherit; font-weight: 600; }
+.stories .story-title { overflow-wrap: anywhere; }
+.topic-list .muted { display: inline-block; white-space: nowrap; }
