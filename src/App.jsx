@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { fetchCats, fetchNews, fetchPicks, fetchReading, fetchTopics, fetchViral, loadSettings, saveSettings } from './lib.js';
 import { demoCats, demoData, demoPicks, demoReading, demoTopics, demoViral } from './demo.js';
 import Stories from './components/Stories.jsx';
@@ -16,6 +16,8 @@ import Feed from './components/Feed.jsx';
 import RightPanel from './components/RightPanel.jsx';
 import Settings from './components/Settings.jsx';
 import UrlJana from './components/UrlJana.jsx';
+
+const Peta = lazy(() => import('./components/Peta.jsx'));   // bentuk negara agak besar: dimuat bila menu dibuka
 
 const REFRESH_MS = 5 * 60 * 1000;
 
@@ -54,7 +56,7 @@ export default function App() {
   const [showSettings, setShowSettings] = useState(false);
   const [now, setNow] = useState(Date.now());
 
-  const [view, setView] = useState('radar');       // radar | latest | viral | gap | stories | reading | picks | kewangan | internet | kucing
+  const [view, setView] = useState('radar');       // radar | latest | viral | gap | stories | reading | picks | kewangan | internet | kucing | peta
   const [topics, setTopics] = useState([]);
   const [topicsState, setTopicsState] = useState({ loading: false, error: '' });
   const [picks, setPicks] = useState([]);
@@ -192,6 +194,12 @@ export default function App() {
     return pins.length ? [...pins, ...list.filter((a) => !pins.includes(a))] : list;
   }, [articles, region, category, typeTab, paidOnly, query, view, sort]);
 
+  // Peta Berita: hanya kotak carian di atas dipakai; tempoh dan topik ada tapisannya sendiri
+  const searched = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return q ? articles.filter((a) => `${a.title} ${a.summary} ${a.source}`.toLowerCase().includes(q)) : articles;
+  }, [articles, query]);
+
   const top10 = useMemo(() => pickCarousel(filtered), [filtered]);
 
   const regions = useMemo(() => countBy(articles, 'region'), [articles]);
@@ -231,7 +239,7 @@ export default function App() {
       />
       <Ticker articles={articles} />
       {error && <div className="banner error" role="alert">{error}</div>}
-      <div className="layout">
+      <div className={`layout ${view === 'peta' ? 'wide' : ''}`}>
         <Sidebar
           view={view} setView={setView}
           total={articles.length} viralCount={viralCount} gapCount={gapCount}
@@ -240,7 +248,9 @@ export default function App() {
           sources={data?.sources}
         />
         <main className="center">
-          {view === 'stories' ? (
+          {view === 'peta' ? (
+            <Suspense fallback={<div className="card muted">Memuatkan peta…</div>}><Peta articles={searched} loading={loading && !data} now={now} /></Suspense>
+          ) : view === 'stories' ? (
             <Stories topics={topics} loading={topicsState.loading} error={topicsState.error} now={now} />
           ) : view === 'reading' ? (
             <Reading items={reading} loading={readingState.loading} error={readingState.error} />
@@ -266,8 +276,8 @@ export default function App() {
             </>
           )}
         </main>
-        <RightPanel data={data} regions={regions} articles={articles} now={now} setRegion={setRegion}
-          picks={picks} picksState={picksState} openPicks={openPicks} />
+        {view !== 'peta' && <RightPanel data={data} regions={regions} articles={articles} now={now} setRegion={setRegion}
+          picks={picks} picksState={picksState} openPicks={openPicks} />}
       </div>
     </div>
   );
