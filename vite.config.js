@@ -30,6 +30,8 @@ export default defineConfig({
         ]
       },
       workbox: {
+        importScripts: ['notis-sw.js'],
+        globIgnores: ['notis-sw.js'],
         skipWaiting: true,
         clientsClaim: true,
         cleanupOutdatedCaches: true,

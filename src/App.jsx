@@ -9,6 +9,7 @@ import Kucing from './components/Kucing.jsx';
 import Kewangan from './components/Kewangan.jsx';
 import { KW_ITEMS, picksForKw } from './kewangan.js';
 import Header from './components/Header.jsx';
+import Notis from './components/Notis.jsx';
 import Ticker from './components/Ticker.jsx';
 import Sidebar from './components/Sidebar.jsx';
 import Carousel from './components/Carousel.jsx';
@@ -170,7 +171,7 @@ export default function App() {
     return () => { clearInterval(t); clearInterval(c); };
   }, [load]);
 
-  const articles = data?.articles || [];
+  const articles = useMemo(() => data?.articles || [], [data]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -236,6 +237,7 @@ export default function App() {
         category={category} setCategory={setCategory} categories={categories}
         onRefresh={() => { window.dispatchEvent(new Event('kf-refresh')); load(); }} loading={loading} updatedAt={data?.updated_at}
         demo={!!data?.demo} onSettings={() => setShowSettings(true)}
+        notis={<Notis articles={articles} isMyPortal={isMyPortal} />}
       />
       <Ticker articles={articles} />
       {error && <div className="banner error" role="alert">{error}</div>}

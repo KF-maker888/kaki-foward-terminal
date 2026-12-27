@@ -328,3 +328,22 @@ code { font-family: var(--mono); font-size: 12px; background: #111B28; padding: 
 @media (max-width: 1180px) { .layout.wide { grid-template-columns: 210px minmax(0, 1fr); } .peta-grid { grid-template-columns: minmax(0, 1fr); } .peta-rank { contain: none; } .peta-rank ol { max-height: 330px; } }
 @media (max-width: 820px) { .layout.wide { grid-template-columns: minmax(0, 1fr); } .peta .stories-tools .chips, .peta .peta-areas { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .peta .stories-tools .chip, .peta .peta-areas .chip { flex: none; } }
 @media (prefers-reduced-motion: reduce) { .bub .pulse { animation: none; opacity: .5; transform: scale(1.2); } }
+
+/* ---------- notis berita dunia ---------- */
+.notis-set { position: relative; }
+.notis-on { color: var(--accent); }
+.notis-menu { position: absolute; right: 0; top: 48px; z-index: 30; width: 270px; max-width: calc(100vw - 24px); display: grid; gap: 10px; padding: 14px; background: var(--panel); border: 1px solid var(--line2); border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, .5); }
+.notis-menu label { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; cursor: pointer; }
+.notis-menu input { margin-top: 3px; accent-color: var(--accent); }
+.notis-menu p { margin: 0; }
+.notis-menu .btn { justify-content: center; height: 36px; }
+.notis-area { position: fixed; right: 20px; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 40; width: 360px; max-width: calc(100vw - 24px); }
+.notis { position: relative; display: flex; overflow: hidden; background: #111B28; border: 1px solid var(--line2); border-left: 4px solid var(--c); border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, .55); animation: slidein .25s ease-out; }
+.notis a { flex: 1; min-width: 0; display: grid; gap: 4px; padding: 12px 4px 14px 14px; }
+.notis-tag { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: var(--c); }
+.notis-title { font-weight: 700; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.notis-x { flex: none; align-self: flex-start; width: 40px; height: 40px; background: transparent; border: 0; color: var(--muted); font-size: 20px; }
+.notis-bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--c); transform-origin: left; animation: notis-bar var(--ms) linear forwards; }
+@keyframes notis-bar { to { transform: scaleX(0); } }
+@media (max-width: 820px) { .notis-set { position: static; } .notis-menu { left: 12px; right: 12px; top: calc(100% + 6px); width: auto; } .notis-area { left: 12px; right: 12px; width: auto; top: max(12px, env(safe-area-inset-top)); bottom: auto; } }
+@media (prefers-reduced-motion: reduce) { .notis, .notis-bar { animation: none; } }
