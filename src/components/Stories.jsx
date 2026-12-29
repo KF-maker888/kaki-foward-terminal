@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import CopyUrl from './CopyUrl.jsx';
 import ClaudeButtons from './ClaudeButtons.jsx';
 import { ago } from '../lib.js';
 
@@ -96,12 +97,12 @@ export default function Stories({ topics, loading, error, now }) {
               {t.hook_count > 0 && (
                 <p className="hook small">
                   🔥 Dalam berita hari ini{t.hook_count > 1 ? ` (${t.hook_count} berita)` : ''}:{' '}
-                  <a href={t.hook_url} target="_blank" rel="noopener noreferrer">{t.hook_title}</a>
+                  <a href={t.hook_url} target="_blank" rel="noopener noreferrer">{t.hook_title}</a><CopyUrl url={t.hook_url} />
                   <span className="muted"> · {t.hook_source}{t.hook_at ? ` · ${ago(t.hook_at, now)}` : ''}</span>
                 </p>
               )}
               <div className="story-actions">
-                {t.ref && <a className="small" href={t.ref} target="_blank" rel="noopener noreferrer">Rujukan awal ↗</a>}
+                {t.ref && <span className="src-copy"><a className="small" href={t.ref} target="_blank" rel="noopener noreferrer">Rujukan awal ↗</a><CopyUrl url={t.ref} label /></span>}
                 <button className="cbtn ghost" onClick={() => setOpen(isOpen ? '' : t.id)} aria-expanded={isOpen}>
                   {isOpen ? 'Tutup' : 'Jana kisah ini'}
                 </button>

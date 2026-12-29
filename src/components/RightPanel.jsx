@@ -1,5 +1,8 @@
 import React, { useMemo, useState } from 'react';
+import CopyUrl from './CopyUrl.jsx';
 import { ago, dayLabel, pickColor } from '../lib.js';
+
+const trendUrl = (term) => `https://news.google.com/search?q=${encodeURIComponent(term)}&hl=ms&gl=MY&ceid=MY:ms`;
 
 export default function RightPanel({ data, regions, articles, now, setRegion, picks, picksState, openPicks }) {
   const [pickShow, setPickShow] = useState(10);
@@ -27,7 +30,7 @@ export default function RightPanel({ data, regions, articles, now, setRegion, pi
                 onClick={() => openPicks(c.label)} title={`Lihat semua cerita ${c.label}`}>{c.label}</button>
               <span className="mono muted small">{c.source}{dayLabel(c.published_at) && ` · ${dayLabel(c.published_at)}`}</span>
             </span>
-            <a href={c.url} target="_blank" rel="noopener noreferrer">{c.title}</a>
+            <div className="url-row"><a className="grow" href={c.url} target="_blank" rel="noopener noreferrer">{c.title}</a><CopyUrl url={c.url} /></div>
           </div>
         ))}
         {!picks.length && (
@@ -44,9 +47,9 @@ export default function RightPanel({ data, regions, articles, now, setRegion, pi
         <section className="card">
           <h2 className="card-h">TRENDING TOPICS · MY</h2>
           {data.trends.slice(0, 8).map((t) => (
-            <a key={t.term} className="trend-row" href={`https://news.google.com/search?q=${encodeURIComponent(t.term)}&hl=ms&gl=MY&ceid=MY:ms`} target="_blank" rel="noopener noreferrer">
+            <div key={t.term} className="line-copy"><a className="trend-row" href={trendUrl(t.term)} target="_blank" rel="noopener noreferrer">
               <span className="mono muted">{t.rank}</span><span className="grow">{t.term}</span><span className="mono muted small">{t.traffic}</span>
-            </a>
+            </a><CopyUrl url={trendUrl(t.term)} /></div>
           ))}
         </section>
       )}
@@ -60,10 +63,10 @@ export default function RightPanel({ data, regions, articles, now, setRegion, pi
           </div>
         </div>
         {finance.length ? finance.map((a) => (
-          <a key={a.id} className="mini-row" href={a.url} target="_blank" rel="noopener noreferrer">
+          <div key={a.id} className="line-copy"><a className="mini-row" href={a.url} target="_blank" rel="noopener noreferrer">
             <span>{a.title}{a.paid && <span className="label sm paid">BERBAYAR</span>}</span>
             <span className="mono muted small">{a.source} · {ago(a.published_at, now)}</span>
-          </a>
+          </a><CopyUrl url={a.url} /></div>
         )) : <div className="muted small">Tiada berita kewangan.</div>}
         {financeAll.length > finShow && (
           <button className="more-btn" onClick={() => setFinShow(finShow + 15)}>

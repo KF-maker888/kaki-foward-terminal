@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import CopyUrl from './CopyUrl.jsx';
 import { ago, left, catColor } from '../lib.js';
 import ClaudeButtons from './ClaudeButtons.jsx';
 
@@ -52,7 +53,7 @@ export default function Feed({ items, now, view, sort, setSort, typeTab, setType
                   {(a.labels || []).map((l) => <span key={l} className={`label sm ${l === 'BREAKING' ? 'breaking' : l === 'HEADLINE' ? 'headline' : l === 'KADAR FAEDAH' ? 'rate' : 'trend'}`}>{l}</span>)}
                   {a.paid && <span className="label sm paid">BERBAYAR</span>}
                 </div>
-                <a className="url mono" href={a.url} target="_blank" rel="noopener noreferrer">{a.url}</a>
+                <div className="url-row"><a className="url mono" href={a.url} target="_blank" rel="noopener noreferrer">{a.url}</a><CopyUrl url={a.url} /></div>
                 {others.length > 0 && (
                   <button className="link-btn" aria-expanded={open === a.id} onClick={() => setOpen(open === a.id ? null : a.id)}>
                     {open === a.id ? 'Tutup' : `+${others.length} portal lain`}
@@ -61,7 +62,7 @@ export default function Feed({ items, now, view, sort, setSort, typeTab, setType
                 {open === a.id && (
                   <ul className="others">
                     {others.map((o) => (
-                      <li key={o.url}><span className="muted">{o.source}</span> <a className="url mono" href={o.url} target="_blank" rel="noopener noreferrer">{o.url}</a></li>
+                      <li key={o.url}><span className="muted">{o.source}</span> <div className="url-row"><a className="url mono" href={o.url} target="_blank" rel="noopener noreferrer">{o.url}</a><CopyUrl url={o.url} /></div></li>
                     ))}
                   </ul>
                 )}

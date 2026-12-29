@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import CopyUrl from './CopyUrl.jsx';
 import ClaudeButtons from './ClaudeButtons.jsx';
 import { STORY_KINDS } from './Stories.jsx';
 import { KW_CATS, KW_ITEMS, KW_LIVE, kwAsTopic, picksForKw } from '../kewangan.js';
@@ -61,7 +62,7 @@ export default function Kewangan({ picks }) {
               <p className="story-syn">{x.summary}</p>
               <p className="muted small pick-facts">{[x.source, x.year].filter(Boolean).join(' · ')}</p>
               <div className="story-actions">
-                <a className="small" href={x.url} target="_blank" rel="noopener noreferrer">Baca sumber ↗</a>
+                <span className="src-copy"><a className="small" href={x.url} target="_blank" rel="noopener noreferrer">Baca sumber ↗</a><CopyUrl url={x.url} label /></span>
                 {x.cat !== 'Semak & Lapor' && (
                   <button className="cbtn ghost" onClick={() => setOpen(isOpen ? '' : x.id)} aria-expanded={isOpen}>
                     {isOpen ? 'Tutup' : 'Jana kisah ini'}

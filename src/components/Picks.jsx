@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import CopyUrl from './CopyUrl.jsx';
 import ClaudeButtons from './ClaudeButtons.jsx';
 import { STORY_KINDS } from './Stories.jsx';
 import { dayLabel, pickAsTopic, pickColor } from '../lib.js';
@@ -60,7 +61,7 @@ export default function Picks({ picks, loading, error, label, setLabel }) {
                 {[c.source, dayLabel(c.published_at), c.fact_status && `Status: ${c.fact_status}`, c.note].filter(Boolean).join(' · ')}
               </p>
               <div className="story-actions">
-                <a className="small" href={c.url} target="_blank" rel="noopener noreferrer">Baca sumber ↗</a>
+                <span className="src-copy"><a className="small" href={c.url} target="_blank" rel="noopener noreferrer">Baca sumber ↗</a><CopyUrl url={c.url} label /></span>
                 <button className="cbtn ghost" onClick={() => setOpen(isOpen ? '' : c.id)} aria-expanded={isOpen}>
                   {isOpen ? 'Tutup' : 'Jana kisah ini'}
                 </button>

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import CopyUrl from './CopyUrl.jsx';
 import { ago, left, catColor } from '../lib.js';
 import ClaudeButtons from './ClaudeButtons.jsx';
 
@@ -83,7 +84,7 @@ export default function Carousel({ items, now }) {
           <span>skor {a.score}</span>
           <span>{left(a.expires_at, now)}</span>
         </div>
-        <a className="url mono" href={a.url} target="_blank" rel="noopener noreferrer">{a.url}</a>
+        <div className="url-row"><a className="url mono" href={a.url} target="_blank" rel="noopener noreferrer">{a.url}</a><CopyUrl url={a.url} /></div>
         </div>
         <Thumb article={a} col={col} />
         </div>

@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import CopyUrl from './CopyUrl.jsx';
 import ClaudeButtons from './ClaudeButtons.jsx';
 import { ago } from '../lib.js';
 
@@ -13,7 +14,6 @@ export default function Kucing({ items, loading, error, now }) {
   const [multi, setMulti] = useState(false);
   const [q, setQ] = useState('');
   const [open, setOpen] = useState('');
-  const [copied, setCopied] = useState('');
   const [limit, setLimit] = useState(PAGE);
   const count = (t) => (t ? items.filter((x) => x.type === t).length : items.length);
   const multiCount = items.filter((x) => x.sources_count > 1).length;
@@ -24,10 +24,6 @@ export default function Kucing({ items, loading, error, now }) {
       .filter((x) => (!type || x.type === type) && (!multi || x.sources_count > 1) && (!s || `${x.title} ${x.summary} ${x.source}`.toLowerCase().includes(s)))
       .sort((a, b) => b.published_at.localeCompare(a.published_at));
   }, [items, type, multi, q]);
-
-  async function copyUrl(x) {
-    try { await navigator.clipboard.writeText(x.url); setCopied(x.id); setTimeout(() => setCopied(''), 2000); } catch { /* pelayar tidak benarkan salin */ }
-  }
 
   return (
     <section className="stories" aria-label="Dunia Kucing">
@@ -70,15 +66,13 @@ export default function Kucing({ items, loading, error, now }) {
             {x.other_sources.length > 0 && (
               <p className="hook small">🔥 Juga di:{' '}
                 {x.other_sources.map((o, i) => (
-                  <React.Fragment key={o.url}>{i > 0 && ', '}<a href={o.url} target="_blank" rel="noopener noreferrer">{o.source}</a></React.Fragment>
+                  <React.Fragment key={o.url}>{i > 0 && ', '}<a href={o.url} target="_blank" rel="noopener noreferrer">{o.source}</a><CopyUrl url={o.url} /></React.Fragment>
                 ))}
               </p>
             )}
             <div className="story-actions">
-              <span />
-              {x.type === 'video' ? (
-                <button className="cbtn ghost" onClick={() => copyUrl(x)}>{copied === x.id ? 'URL disalin ✓' : 'Salin URL'}</button>
-              ) : (
+              <CopyUrl url={x.url} label />
+              {x.type !== 'video' && (
                 <button className="cbtn ghost" onClick={() => setOpen(open === x.id ? '' : x.id)} aria-expanded={open === x.id}>
                   {open === x.id ? 'Tutup' : 'Jana cerita ini'}
                 </button>

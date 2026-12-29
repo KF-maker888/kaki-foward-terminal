@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import CopyUrl from './CopyUrl.jsx';
 import { ago, catColor } from '../lib.js';
 import { NOTIS_MS, canScreen, loadNotis, loadShown, pickNew, saveNotis, saveShown, screenAllowed, screenNotis, storyUrls } from '../notis.js';
 
@@ -97,6 +98,7 @@ export default function Notis({ articles, isMyPortal }) {
               <span className="notis-title">{item.title}</span>
               <span className="muted small">{item.source} · {ago(item.published_at)}</span>
             </a>
+            <CopyUrl url={item.url} />
             <button className="notis-x" onClick={next} aria-label="Tutup notis">×</button>
             <span className="notis-bar" />
           </div>

@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import CopyUrl from './CopyUrl.jsx';
 import ClaudeButtons from './ClaudeButtons.jsx';
 import { ago, catColor } from '../lib.js';
 import { articleCountries, COUNTRIES } from '../geo/portals.js';
@@ -335,6 +336,7 @@ export default function Peta({ articles, loading, now }) {
                   <a href={url} target="_blank" rel="noopener noreferrer">{a.title}</a>
                   <div className="muted small">{source} · {a.category} · {ago(a.published_at, now)}{a.sources_count > 1 && ` · ${a.sources_count} portal`}</div>
                 </div>
+                <CopyUrl url={url} />
                 <button className="cbtn ghost" aria-expanded={open === a.id} onClick={() => setOpen(open === a.id ? '' : a.id)}>{open === a.id ? 'Tutup' : 'Jana'}</button>
               </div>
               {open === a.id && <ClaudeButtons article={a} />}

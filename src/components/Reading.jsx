@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import CopyUrl from './CopyUrl.jsx';
 import ClaudeButtons from './ClaudeButtons.jsx';
 import { STORY_KINDS } from './Stories.jsx';
 import { dayLabel, readingAsTopic } from '../lib.js';
@@ -67,7 +68,7 @@ export default function Reading({ items, loading, error }) {
                 <li key={x.id}>
                   <a className="read-title" href={x.url} target="_blank" rel="noopener noreferrer">{x.title}</a>
                   {x.summary && <p className="story-syn">{x.summary}</p>}
-                  <a className="read-url mono small" href={x.url} target="_blank" rel="noopener noreferrer">{x.url}</a>
+                  <div className="url-row"><a className="read-url mono small" href={x.url} target="_blank" rel="noopener noreferrer">{x.url}</a><CopyUrl url={x.url} /></div>
                   <div className="read-foot">
                     <span className="muted small">{[x.type === 'video' ? 'Video' : 'Artikel', dayLabel(x.published_at)].filter(Boolean).join(' · ')}</span>
                     <button className="cbtn ghost" onClick={() => setOpen(open === x.id ? '' : x.id)} aria-expanded={open === x.id}>

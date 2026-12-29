@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import CopyUrl from './CopyUrl.jsx';
 import ClaudeButtons from './ClaudeButtons.jsx';
 import { ago, viralAsArticle } from '../lib.js';
 
@@ -97,6 +98,7 @@ export default function Internet({ items, loading, error, now }) {
                 {rows.slice(0, allTopics === name ? rows.length : TOPIC_PREVIEW).map((x) => (
                   <li key={x.id}>
                     <a href={x.url} target="_blank" rel="noopener noreferrer" title={x.summary || undefined}>{x.title}</a>
+                    <CopyUrl url={x.url} />
                     {x.engagement_label && <span className="muted small">{x.engagement_label}</span>}
                   </li>
                 ))}
@@ -125,17 +127,17 @@ export default function Internet({ items, loading, error, now }) {
             {x.other_sources.length > 0 && (
               <p className="hook small">🔥 Juga di:{' '}
                 {x.other_sources.map((o, i) => (
-                  <React.Fragment key={o.url}>{i > 0 && ', '}<a href={o.url} target="_blank" rel="noopener noreferrer">{o.source}</a></React.Fragment>
+                  <React.Fragment key={o.url}>{i > 0 && ', '}<a href={o.url} target="_blank" rel="noopener noreferrer">{o.source}</a><CopyUrl url={o.url} /></React.Fragment>
                 ))}
               </p>
             )}
             <p className={`small verify ${x.news_url ? 'ok' : ''}`}>
               {x.news_url
-                ? <>Cerita serupa dalam portal berita: <a href={x.news_url} target="_blank" rel="noopener noreferrer">{x.news_source}</a></>
+                ? <>Cerita serupa dalam portal berita: <a href={x.news_url} target="_blank" rel="noopener noreferrer">{x.news_source}</a><CopyUrl url={x.news_url} /></>
                 : 'Belum jumpa dalam portal berita. Sahkan dulu.'}
             </p>
             <div className="story-actions">
-              <span />
+              <CopyUrl url={x.url} label />
               <button className="cbtn ghost" onClick={() => setOpen(open === x.id ? '' : x.id)} aria-expanded={open === x.id}>
                 {open === x.id ? 'Tutup' : 'Jana cerita ini'}
               </button>
